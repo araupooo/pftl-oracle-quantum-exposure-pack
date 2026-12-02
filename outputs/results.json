@@ -1,0 +1,2179 @@
+{
+  "anchors": {
+    "ecdsa_secp256k1_signature_bytes": {
+      "basis": "r||s (64) + v (1); Wormhole VAA [65]byte",
+      "bytes": 65
+    },
+    "ed25519_signature_bytes": {
+      "basis": "RFC 8032 section 7",
+      "bytes": 64
+    },
+    "frost_ed25519_signature_bytes": {
+      "basis": "RFC 9591 Appendix A: (R, z), 32+32 bytes",
+      "bytes": 64
+    },
+    "ml_dsa_87_signature_bytes": {
+      "basis": "FIPS 204 Table 2 (verified live 2 Dec 2026)",
+      "bytes": 4627
+    },
+    "slh_dsa_128s_signature_bytes": {
+      "basis": "FIPS 205 Table 2 (verified live 2 Dec 2026)",
+      "bytes": 7856
+    }
+  },
+  "assumption_registry": {
+    "ECDSA-P-256": {
+      "assumption": "elliptic-curve discrete logarithm (P-256)",
+      "assumption_class": "discrete-log",
+      "kind": "per-signer",
+      "shor_vulnerable": true
+    },
+    "ECDSA-secp256k1": {
+      "assumption": "elliptic-curve discrete logarithm (secp256k1)",
+      "assumption_class": "discrete-log",
+      "kind": "per-signer",
+      "shor_vulnerable": true
+    },
+    "Ed25519": {
+      "assumption": "Edwards-curve discrete logarithm",
+      "assumption_class": "discrete-log",
+      "kind": "per-signer",
+      "shor_vulnerable": true
+    },
+    "FROST-Ed25519": {
+      "assumption": "Edwards-curve discrete logarithm, threshold-shared key",
+      "assumption_class": "discrete-log",
+      "kind": "threshold",
+      "shor_vulnerable": true
+    },
+    "ML-DSA-44": {
+      "assumption": "Module-LWE / Module-SIS",
+      "assumption_class": "lattice",
+      "kind": "per-signer",
+      "shor_vulnerable": false
+    },
+    "ML-DSA-65": {
+      "assumption": "Module-LWE / Module-SIS",
+      "assumption_class": "lattice",
+      "kind": "per-signer",
+      "shor_vulnerable": false
+    },
+    "ML-DSA-87": {
+      "assumption": "Module-LWE / Module-SIS",
+      "assumption_class": "lattice",
+      "kind": "per-signer",
+      "shor_vulnerable": false
+    },
+    "SLH-DSA-128f": {
+      "assumption": "hash-function security (SPHINCS+)",
+      "assumption_class": "hash",
+      "kind": "per-signer",
+      "shor_vulnerable": false
+    },
+    "SLH-DSA-128s": {
+      "assumption": "hash-function security (SPHINCS+)",
+      "assumption_class": "hash",
+      "kind": "per-signer",
+      "shor_vulnerable": false
+    },
+    "SLH-DSA-192f": {
+      "assumption": "hash-function security (SPHINCS+)",
+      "assumption_class": "hash",
+      "kind": "per-signer",
+      "shor_vulnerable": false
+    },
+    "SLH-DSA-192s": {
+      "assumption": "hash-function security (SPHINCS+)",
+      "assumption_class": "hash",
+      "kind": "per-signer",
+      "shor_vulnerable": false
+    },
+    "SLH-DSA-256f": {
+      "assumption": "hash-function security (SPHINCS+)",
+      "assumption_class": "hash",
+      "kind": "per-signer",
+      "shor_vulnerable": false
+    },
+    "SLH-DSA-256s": {
+      "assumption": "hash-function security (SPHINCS+)",
+      "assumption_class": "hash",
+      "kind": "per-signer",
+      "shor_vulnerable": false
+    },
+    "Schnorr-aggregated": {
+      "assumption": "elliptic-curve discrete logarithm",
+      "assumption_class": "discrete-log",
+      "kind": "threshold",
+      "shor_vulnerable": true
+    },
+    "Schnorr-secp256k1": {
+      "assumption": "elliptic-curve discrete logarithm",
+      "assumption_class": "discrete-log",
+      "kind": "per-signer",
+      "shor_vulnerable": true
+    },
+    "Threshold-ECDSA-secp256k1": {
+      "assumption": "elliptic-curve discrete logarithm, threshold-shared key",
+      "assumption_class": "discrete-log",
+      "kind": "threshold",
+      "shor_vulnerable": true
+    },
+    "Threshold-ML-DSA-87": {
+      "assumption": "Module-LWE / Module-SIS, threshold-shared key",
+      "assumption_class": "lattice",
+      "kind": "threshold",
+      "shor_vulnerable": false
+    }
+  },
+  "demos": {
+    "dlp": {
+      "dlp_beyond_bound_found": null,
+      "dlp_recovered": 415,
+      "dlp_recovered_equals_secret": true,
+      "group_order": 1013,
+      "group_prime": 2027,
+      "public_key": 914,
+      "search_bound": 1013,
+      "secret": 415
+    },
+    "feed": {
+      "below_quorum": {
+        "accepted": false,
+        "median_price": null,
+        "n_bad_signature": 0,
+        "n_distinct_signers": 4,
+        "n_duplicate_signer": 0,
+        "n_observations": 4,
+        "n_stale": 0,
+        "n_unauthorized": 0,
+        "n_valid_fresh": 4,
+        "quorum": 5,
+        "valid_prices": [
+          97361.02,
+          97310.47,
+          97456.61,
+          974125.0
+        ]
+      },
+      "duplicate_signer": {
+        "accepted": false,
+        "median_price": null,
+        "n_bad_signature": 0,
+        "n_distinct_signers": 1,
+        "n_duplicate_signer": 4,
+        "n_observations": 5,
+        "n_stale": 0,
+        "n_unauthorized": 0,
+        "n_valid_fresh": 1,
+        "quorum": 5,
+        "valid_prices": [
+          97361.02
+        ]
+      },
+      "fallback": {
+        "accepted": true,
+        "median_price": 97414.79,
+        "n_bad_signature": 0,
+        "n_distinct_signers": 7,
+        "n_duplicate_signer": 0,
+        "n_observations": 7,
+        "n_stale": 0,
+        "n_unauthorized": 0,
+        "n_valid_fresh": 7,
+        "quorum": 5,
+        "valid_prices": [
+          97398.58,
+          97429.97,
+          97536.47,
+          97402.46,
+          97414.79,
+          97438.04,
+          97320.35
+        ]
+      },
+      "fallback_keys_distinct_from_primary": true,
+      "forged_price_tamper": {
+        "accepted": true,
+        "median_price": 97398.12,
+        "n_bad_signature": 1,
+        "n_distinct_signers": 6,
+        "n_duplicate_signer": 0,
+        "n_observations": 7,
+        "n_stale": 0,
+        "n_unauthorized": 0,
+        "n_valid_fresh": 6,
+        "quorum": 5,
+        "valid_prices": [
+          97361.02,
+          97456.61,
+          974125.0,
+          97287.55,
+          97422.99,
+          97373.25
+        ]
+      },
+      "honest": {
+        "accepted": true,
+        "median_price": 97373.25,
+        "n_bad_signature": 0,
+        "n_distinct_signers": 7,
+        "n_duplicate_signer": 0,
+        "n_observations": 7,
+        "n_stale": 0,
+        "n_unauthorized": 0,
+        "n_valid_fresh": 7,
+        "quorum": 5,
+        "valid_prices": [
+          97361.02,
+          97310.47,
+          97456.61,
+          974125.0,
+          97287.55,
+          97422.99,
+          97373.25
+        ]
+      },
+      "n_nodes": 7,
+      "price_only_tamper": {
+        "accepted": true,
+        "median_price": 97398.12,
+        "n_bad_signature": 1,
+        "n_distinct_signers": 6,
+        "n_duplicate_signer": 0,
+        "n_observations": 7,
+        "n_stale": 0,
+        "n_unauthorized": 0,
+        "n_valid_fresh": 6,
+        "quorum": 5,
+        "valid_prices": [
+          97361.02,
+          97456.61,
+          974125.0,
+          97287.55,
+          97422.99,
+          97373.25
+        ]
+      },
+      "quorum": 5,
+      "stale": {
+        "accepted": false,
+        "median_price": null,
+        "n_bad_signature": 0,
+        "n_distinct_signers": 0,
+        "n_duplicate_signer": 0,
+        "n_observations": 7,
+        "n_stale": 7,
+        "n_unauthorized": 0,
+        "n_valid_fresh": 0,
+        "quorum": 5,
+        "valid_prices": []
+      },
+      "timestamp_only_tamper": {
+        "accepted": true,
+        "median_price": 97398.12,
+        "n_bad_signature": 1,
+        "n_distinct_signers": 6,
+        "n_duplicate_signer": 0,
+        "n_observations": 7,
+        "n_stale": 0,
+        "n_unauthorized": 0,
+        "n_valid_fresh": 6,
+        "quorum": 5,
+        "valid_prices": [
+          97361.02,
+          97456.61,
+          974125.0,
+          97287.55,
+          97422.99,
+          97373.25
+        ]
+      },
+      "true_price": 97412.5
+    },
+    "schnorr": {
+      "group_order": 1013,
+      "group_prime": 2027,
+      "signature_bytes_toy": 4,
+      "signature_deterministic": true,
+      "tampered_message_verifies": false,
+      "tampered_signature_verifies": false,
+      "verify_ok": true,
+      "wrong_key_signature_verifies": false
+    },
+    "timelock": {
+      "apply_at_delay_accepted": true,
+      "apply_at_early_rejected": true,
+      "delay_s": 3600,
+      "early_apply_blocked": true,
+      "proposed_at": 1700000000
+    }
+  },
+  "labels": {
+    "demos": "MEASURED (outcomes): toy models run locally; deterministic, no wall clock involved",
+    "report_sizes": "COMPUTED-FROM-PUBLISHED: arithmetic on published anchors and the pack's report model; not new measurements",
+    "sig_sizes": "SECONDARY: figures from the standard or specification named in model/parameters.py; not measured here",
+    "timings": "MEASURED (wall clock): see outputs/timings.json; toy models only, NOT production performance"
+  },
+  "migration_costs": {
+    "DON-19": {
+      "ECDSA-P-256": {
+        "calldata_gas_at_16_per_byte": 8704,
+        "daily_gas": {
+          "hourly": 208896,
+          "per-minute": 12533760
+        },
+        "kind": "per-signer",
+        "report_bytes": 544,
+        "report_bytes_with_keys": 775
+      },
+      "ECDSA-secp256k1": {
+        "calldata_gas_at_16_per_byte": 8816,
+        "daily_gas": {
+          "hourly": 211584,
+          "per-minute": 12695040
+        },
+        "kind": "per-signer",
+        "report_bytes": 551,
+        "report_bytes_with_keys": 782
+      },
+      "Ed25519": {
+        "calldata_gas_at_16_per_byte": 8704,
+        "daily_gas": {
+          "hourly": 208896,
+          "per-minute": 12533760
+        },
+        "kind": "per-signer",
+        "report_bytes": 544,
+        "report_bytes_with_keys": 768
+      },
+      "FROST-Ed25519": {
+        "calldata_gas_at_16_per_byte": 2560,
+        "daily_gas": {
+          "hourly": 61440,
+          "per-minute": 3686400
+        },
+        "kind": "threshold",
+        "report_bytes": 160,
+        "report_bytes_with_keys": 192
+      },
+      "ML-DSA-44": {
+        "calldata_gas_at_16_per_byte": 272576,
+        "daily_gas": {
+          "hourly": 6541824,
+          "per-minute": 392509440
+        },
+        "kind": "per-signer",
+        "report_bytes": 17036,
+        "report_bytes_with_keys": 26220
+      },
+      "ML-DSA-65": {
+        "calldata_gas_at_16_per_byte": 372144,
+        "daily_gas": {
+          "hourly": 8931456,
+          "per-minute": 535887360
+        },
+        "kind": "per-signer",
+        "report_bytes": 23259,
+        "report_bytes_with_keys": 36923
+      },
+      "ML-DSA-87": {
+        "calldata_gas_at_16_per_byte": 519760,
+        "daily_gas": {
+          "hourly": 12474240,
+          "per-minute": 748454400
+        },
+        "kind": "per-signer",
+        "report_bytes": 32485,
+        "report_bytes_with_keys": 50629
+      },
+      "SLH-DSA-128f": {
+        "calldata_gas_at_16_per_byte": 1915392,
+        "daily_gas": {
+          "hourly": 45969408,
+          "per-minute": 2758164480
+        },
+        "kind": "per-signer",
+        "report_bytes": 119712,
+        "report_bytes_with_keys": 119936
+      },
+      "SLH-DSA-128s": {
+        "calldata_gas_at_16_per_byte": 881408,
+        "daily_gas": {
+          "hourly": 21153792,
+          "per-minute": 1269227520
+        },
+        "kind": "per-signer",
+        "report_bytes": 55088,
+        "report_bytes_with_keys": 55312
+      },
+      "SLH-DSA-192f": {
+        "calldata_gas_at_16_per_byte": 3995904,
+        "daily_gas": {
+          "hourly": 95901696,
+          "per-minute": 5754101760
+        },
+        "kind": "per-signer",
+        "report_bytes": 249744,
+        "report_bytes_with_keys": 250080
+      },
+      "SLH-DSA-192s": {
+        "calldata_gas_at_16_per_byte": 1818624,
+        "daily_gas": {
+          "hourly": 43646976,
+          "per-minute": 2618818560
+        },
+        "kind": "per-signer",
+        "report_bytes": 113664,
+        "report_bytes_with_keys": 114000
+      },
+      "SLH-DSA-256f": {
+        "calldata_gas_at_16_per_byte": 5585408,
+        "daily_gas": {
+          "hourly": 134049792,
+          "per-minute": 8042987520
+        },
+        "kind": "per-signer",
+        "report_bytes": 349088,
+        "report_bytes_with_keys": 349536
+      },
+      "SLH-DSA-256s": {
+        "calldata_gas_at_16_per_byte": 3338240,
+        "daily_gas": {
+          "hourly": 80117760,
+          "per-minute": 4807065600
+        },
+        "kind": "per-signer",
+        "report_bytes": 208640,
+        "report_bytes_with_keys": 209088
+      },
+      "Schnorr-aggregated": {
+        "calldata_gas_at_16_per_byte": 2560,
+        "daily_gas": {
+          "hourly": 61440,
+          "per-minute": 3686400
+        },
+        "kind": "threshold",
+        "report_bytes": 160,
+        "report_bytes_with_keys": 192
+      },
+      "Schnorr-secp256k1": {
+        "calldata_gas_at_16_per_byte": 8704,
+        "daily_gas": {
+          "hourly": 208896,
+          "per-minute": 12533760
+        },
+        "kind": "per-signer",
+        "report_bytes": 544,
+        "report_bytes_with_keys": 768
+      },
+      "Threshold-ECDSA-secp256k1": {
+        "calldata_gas_at_16_per_byte": 2560,
+        "daily_gas": {
+          "hourly": 61440,
+          "per-minute": 3686400
+        },
+        "kind": "threshold",
+        "report_bytes": 160,
+        "report_bytes_with_keys": 193
+      },
+      "Threshold-ML-DSA-87": {
+        "calldata_gas_at_16_per_byte": 75568,
+        "daily_gas": {
+          "hourly": 1813632,
+          "per-minute": 108817920
+        },
+        "kind": "threshold",
+        "report_bytes": 4723,
+        "report_bytes_with_keys": 7315
+      }
+    },
+    "DON-31": {
+      "ECDSA-P-256": {
+        "calldata_gas_at_16_per_byte": 12800,
+        "daily_gas": {
+          "hourly": 307200,
+          "per-minute": 18432000
+        },
+        "kind": "per-signer",
+        "report_bytes": 800,
+        "report_bytes_with_keys": 1163
+      },
+      "ECDSA-secp256k1": {
+        "calldata_gas_at_16_per_byte": 12976,
+        "daily_gas": {
+          "hourly": 311424,
+          "per-minute": 18685440
+        },
+        "kind": "per-signer",
+        "report_bytes": 811,
+        "report_bytes_with_keys": 1174
+      },
+      "Ed25519": {
+        "calldata_gas_at_16_per_byte": 12800,
+        "daily_gas": {
+          "hourly": 307200,
+          "per-minute": 18432000
+        },
+        "kind": "per-signer",
+        "report_bytes": 800,
+        "report_bytes_with_keys": 1152
+      },
+      "FROST-Ed25519": {
+        "calldata_gas_at_16_per_byte": 2560,
+        "daily_gas": {
+          "hourly": 61440,
+          "per-minute": 3686400
+        },
+        "kind": "threshold",
+        "report_bytes": 160,
+        "report_bytes_with_keys": 192
+      },
+      "ML-DSA-44": {
+        "calldata_gas_at_16_per_byte": 427456,
+        "daily_gas": {
+          "hourly": 10258944,
+          "per-minute": 615536640
+        },
+        "kind": "per-signer",
+        "report_bytes": 26716,
+        "report_bytes_with_keys": 41148
+      },
+      "ML-DSA-65": {
+        "calldata_gas_at_16_per_byte": 583920,
+        "daily_gas": {
+          "hourly": 14014080,
+          "per-minute": 840844800
+        },
+        "kind": "per-signer",
+        "report_bytes": 36495,
+        "report_bytes_with_keys": 57967
+      },
+      "ML-DSA-87": {
+        "calldata_gas_at_16_per_byte": 815888,
+        "daily_gas": {
+          "hourly": 19581312,
+          "per-minute": 1174878720
+        },
+        "kind": "per-signer",
+        "report_bytes": 50993,
+        "report_bytes_with_keys": 79505
+      },
+      "SLH-DSA-128f": {
+        "calldata_gas_at_16_per_byte": 3009024,
+        "daily_gas": {
+          "hourly": 72216576,
+          "per-minute": 4332994560
+        },
+        "kind": "per-signer",
+        "report_bytes": 188064,
+        "report_bytes_with_keys": 188416
+      },
+      "SLH-DSA-128s": {
+        "calldata_gas_at_16_per_byte": 1384192,
+        "daily_gas": {
+          "hourly": 33220608,
+          "per-minute": 1993236480
+        },
+        "kind": "per-signer",
+        "report_bytes": 86512,
+        "report_bytes_with_keys": 86864
+      },
+      "SLH-DSA-192f": {
+        "calldata_gas_at_16_per_byte": 6278400,
+        "daily_gas": {
+          "hourly": 150681600,
+          "per-minute": 9040896000
+        },
+        "kind": "per-signer",
+        "report_bytes": 392400,
+        "report_bytes_with_keys": 392928
+      },
+      "SLH-DSA-192s": {
+        "calldata_gas_at_16_per_byte": 2856960,
+        "daily_gas": {
+          "hourly": 68567040,
+          "per-minute": 4114022400
+        },
+        "kind": "per-signer",
+        "report_bytes": 178560,
+        "report_bytes_with_keys": 179088
+      },
+      "SLH-DSA-256f": {
+        "calldata_gas_at_16_per_byte": 8776192,
+        "daily_gas": {
+          "hourly": 210628608,
+          "per-minute": 12637716480
+        },
+        "kind": "per-signer",
+        "report_bytes": 548512,
+        "report_bytes_with_keys": 549216
+      },
+      "SLH-DSA-256s": {
+        "calldata_gas_at_16_per_byte": 5244928,
+        "daily_gas": {
+          "hourly": 125878272,
+          "per-minute": 7552696320
+        },
+        "kind": "per-signer",
+        "report_bytes": 327808,
+        "report_bytes_with_keys": 328512
+      },
+      "Schnorr-aggregated": {
+        "calldata_gas_at_16_per_byte": 2560,
+        "daily_gas": {
+          "hourly": 61440,
+          "per-minute": 3686400
+        },
+        "kind": "threshold",
+        "report_bytes": 160,
+        "report_bytes_with_keys": 192
+      },
+      "Schnorr-secp256k1": {
+        "calldata_gas_at_16_per_byte": 12800,
+        "daily_gas": {
+          "hourly": 307200,
+          "per-minute": 18432000
+        },
+        "kind": "per-signer",
+        "report_bytes": 800,
+        "report_bytes_with_keys": 1152
+      },
+      "Threshold-ECDSA-secp256k1": {
+        "calldata_gas_at_16_per_byte": 2560,
+        "daily_gas": {
+          "hourly": 61440,
+          "per-minute": 3686400
+        },
+        "kind": "threshold",
+        "report_bytes": 160,
+        "report_bytes_with_keys": 193
+      },
+      "Threshold-ML-DSA-87": {
+        "calldata_gas_at_16_per_byte": 75568,
+        "daily_gas": {
+          "hourly": 1813632,
+          "per-minute": 108817920
+        },
+        "kind": "threshold",
+        "report_bytes": 4723,
+        "report_bytes_with_keys": 7315
+      }
+    },
+    "DON-7": {
+      "ECDSA-P-256": {
+        "calldata_gas_at_16_per_byte": 4608,
+        "daily_gas": {
+          "hourly": 110592,
+          "per-minute": 6635520
+        },
+        "kind": "per-signer",
+        "report_bytes": 288,
+        "report_bytes_with_keys": 387
+      },
+      "ECDSA-secp256k1": {
+        "calldata_gas_at_16_per_byte": 4656,
+        "daily_gas": {
+          "hourly": 111744,
+          "per-minute": 6704640
+        },
+        "kind": "per-signer",
+        "report_bytes": 291,
+        "report_bytes_with_keys": 390
+      },
+      "Ed25519": {
+        "calldata_gas_at_16_per_byte": 4608,
+        "daily_gas": {
+          "hourly": 110592,
+          "per-minute": 6635520
+        },
+        "kind": "per-signer",
+        "report_bytes": 288,
+        "report_bytes_with_keys": 384
+      },
+      "FROST-Ed25519": {
+        "calldata_gas_at_16_per_byte": 2560,
+        "daily_gas": {
+          "hourly": 61440,
+          "per-minute": 3686400
+        },
+        "kind": "threshold",
+        "report_bytes": 160,
+        "report_bytes_with_keys": 192
+      },
+      "ML-DSA-44": {
+        "calldata_gas_at_16_per_byte": 117696,
+        "daily_gas": {
+          "hourly": 2824704,
+          "per-minute": 169482240
+        },
+        "kind": "per-signer",
+        "report_bytes": 7356,
+        "report_bytes_with_keys": 11292
+      },
+      "ML-DSA-65": {
+        "calldata_gas_at_16_per_byte": 160368,
+        "daily_gas": {
+          "hourly": 3848832,
+          "per-minute": 230929920
+        },
+        "kind": "per-signer",
+        "report_bytes": 10023,
+        "report_bytes_with_keys": 15879
+      },
+      "ML-DSA-87": {
+        "calldata_gas_at_16_per_byte": 223632,
+        "daily_gas": {
+          "hourly": 5367168,
+          "per-minute": 322030080
+        },
+        "kind": "per-signer",
+        "report_bytes": 13977,
+        "report_bytes_with_keys": 21753
+      },
+      "SLH-DSA-128f": {
+        "calldata_gas_at_16_per_byte": 821760,
+        "daily_gas": {
+          "hourly": 19722240,
+          "per-minute": 1183334400
+        },
+        "kind": "per-signer",
+        "report_bytes": 51360,
+        "report_bytes_with_keys": 51456
+      },
+      "SLH-DSA-128s": {
+        "calldata_gas_at_16_per_byte": 378624,
+        "daily_gas": {
+          "hourly": 9086976,
+          "per-minute": 545218560
+        },
+        "kind": "per-signer",
+        "report_bytes": 23664,
+        "report_bytes_with_keys": 23760
+      },
+      "SLH-DSA-192f": {
+        "calldata_gas_at_16_per_byte": 1713408,
+        "daily_gas": {
+          "hourly": 41121792,
+          "per-minute": 2467307520
+        },
+        "kind": "per-signer",
+        "report_bytes": 107088,
+        "report_bytes_with_keys": 107232
+      },
+      "SLH-DSA-192s": {
+        "calldata_gas_at_16_per_byte": 780288,
+        "daily_gas": {
+          "hourly": 18726912,
+          "per-minute": 1123614720
+        },
+        "kind": "per-signer",
+        "report_bytes": 48768,
+        "report_bytes_with_keys": 48912
+      },
+      "SLH-DSA-256f": {
+        "calldata_gas_at_16_per_byte": 2394624,
+        "daily_gas": {
+          "hourly": 57470976,
+          "per-minute": 3448258560
+        },
+        "kind": "per-signer",
+        "report_bytes": 149664,
+        "report_bytes_with_keys": 149856
+      },
+      "SLH-DSA-256s": {
+        "calldata_gas_at_16_per_byte": 1431552,
+        "daily_gas": {
+          "hourly": 34357248,
+          "per-minute": 2061434880
+        },
+        "kind": "per-signer",
+        "report_bytes": 89472,
+        "report_bytes_with_keys": 89664
+      },
+      "Schnorr-aggregated": {
+        "calldata_gas_at_16_per_byte": 2560,
+        "daily_gas": {
+          "hourly": 61440,
+          "per-minute": 3686400
+        },
+        "kind": "threshold",
+        "report_bytes": 160,
+        "report_bytes_with_keys": 192
+      },
+      "Schnorr-secp256k1": {
+        "calldata_gas_at_16_per_byte": 4608,
+        "daily_gas": {
+          "hourly": 110592,
+          "per-minute": 6635520
+        },
+        "kind": "per-signer",
+        "report_bytes": 288,
+        "report_bytes_with_keys": 384
+      },
+      "Threshold-ECDSA-secp256k1": {
+        "calldata_gas_at_16_per_byte": 2560,
+        "daily_gas": {
+          "hourly": 61440,
+          "per-minute": 3686400
+        },
+        "kind": "threshold",
+        "report_bytes": 160,
+        "report_bytes_with_keys": 193
+      },
+      "Threshold-ML-DSA-87": {
+        "calldata_gas_at_16_per_byte": 75568,
+        "daily_gas": {
+          "hourly": 1813632,
+          "per-minute": 108817920
+        },
+        "kind": "threshold",
+        "report_bytes": 4723,
+        "report_bytes_with_keys": 7315
+      }
+    },
+    "Pyth-5": {
+      "ECDSA-P-256": {
+        "calldata_gas_at_16_per_byte": 4608,
+        "daily_gas": {
+          "hourly": 110592,
+          "per-minute": 6635520
+        },
+        "kind": "per-signer",
+        "report_bytes": 288,
+        "report_bytes_with_keys": 387
+      },
+      "ECDSA-secp256k1": {
+        "calldata_gas_at_16_per_byte": 4656,
+        "daily_gas": {
+          "hourly": 111744,
+          "per-minute": 6704640
+        },
+        "kind": "per-signer",
+        "report_bytes": 291,
+        "report_bytes_with_keys": 390
+      },
+      "Ed25519": {
+        "calldata_gas_at_16_per_byte": 4608,
+        "daily_gas": {
+          "hourly": 110592,
+          "per-minute": 6635520
+        },
+        "kind": "per-signer",
+        "report_bytes": 288,
+        "report_bytes_with_keys": 384
+      },
+      "FROST-Ed25519": {
+        "calldata_gas_at_16_per_byte": 2560,
+        "daily_gas": {
+          "hourly": 61440,
+          "per-minute": 3686400
+        },
+        "kind": "threshold",
+        "report_bytes": 160,
+        "report_bytes_with_keys": 192
+      },
+      "ML-DSA-44": {
+        "calldata_gas_at_16_per_byte": 117696,
+        "daily_gas": {
+          "hourly": 2824704,
+          "per-minute": 169482240
+        },
+        "kind": "per-signer",
+        "report_bytes": 7356,
+        "report_bytes_with_keys": 11292
+      },
+      "ML-DSA-65": {
+        "calldata_gas_at_16_per_byte": 160368,
+        "daily_gas": {
+          "hourly": 3848832,
+          "per-minute": 230929920
+        },
+        "kind": "per-signer",
+        "report_bytes": 10023,
+        "report_bytes_with_keys": 15879
+      },
+      "ML-DSA-87": {
+        "calldata_gas_at_16_per_byte": 223632,
+        "daily_gas": {
+          "hourly": 5367168,
+          "per-minute": 322030080
+        },
+        "kind": "per-signer",
+        "report_bytes": 13977,
+        "report_bytes_with_keys": 21753
+      },
+      "SLH-DSA-128f": {
+        "calldata_gas_at_16_per_byte": 821760,
+        "daily_gas": {
+          "hourly": 19722240,
+          "per-minute": 1183334400
+        },
+        "kind": "per-signer",
+        "report_bytes": 51360,
+        "report_bytes_with_keys": 51456
+      },
+      "SLH-DSA-128s": {
+        "calldata_gas_at_16_per_byte": 378624,
+        "daily_gas": {
+          "hourly": 9086976,
+          "per-minute": 545218560
+        },
+        "kind": "per-signer",
+        "report_bytes": 23664,
+        "report_bytes_with_keys": 23760
+      },
+      "SLH-DSA-192f": {
+        "calldata_gas_at_16_per_byte": 1713408,
+        "daily_gas": {
+          "hourly": 41121792,
+          "per-minute": 2467307520
+        },
+        "kind": "per-signer",
+        "report_bytes": 107088,
+        "report_bytes_with_keys": 107232
+      },
+      "SLH-DSA-192s": {
+        "calldata_gas_at_16_per_byte": 780288,
+        "daily_gas": {
+          "hourly": 18726912,
+          "per-minute": 1123614720
+        },
+        "kind": "per-signer",
+        "report_bytes": 48768,
+        "report_bytes_with_keys": 48912
+      },
+      "SLH-DSA-256f": {
+        "calldata_gas_at_16_per_byte": 2394624,
+        "daily_gas": {
+          "hourly": 57470976,
+          "per-minute": 3448258560
+        },
+        "kind": "per-signer",
+        "report_bytes": 149664,
+        "report_bytes_with_keys": 149856
+      },
+      "SLH-DSA-256s": {
+        "calldata_gas_at_16_per_byte": 1431552,
+        "daily_gas": {
+          "hourly": 34357248,
+          "per-minute": 2061434880
+        },
+        "kind": "per-signer",
+        "report_bytes": 89472,
+        "report_bytes_with_keys": 89664
+      },
+      "Schnorr-aggregated": {
+        "calldata_gas_at_16_per_byte": 2560,
+        "daily_gas": {
+          "hourly": 61440,
+          "per-minute": 3686400
+        },
+        "kind": "threshold",
+        "report_bytes": 160,
+        "report_bytes_with_keys": 192
+      },
+      "Schnorr-secp256k1": {
+        "calldata_gas_at_16_per_byte": 4608,
+        "daily_gas": {
+          "hourly": 110592,
+          "per-minute": 6635520
+        },
+        "kind": "per-signer",
+        "report_bytes": 288,
+        "report_bytes_with_keys": 384
+      },
+      "Threshold-ECDSA-secp256k1": {
+        "calldata_gas_at_16_per_byte": 2560,
+        "daily_gas": {
+          "hourly": 61440,
+          "per-minute": 3686400
+        },
+        "kind": "threshold",
+        "report_bytes": 160,
+        "report_bytes_with_keys": 193
+      },
+      "Threshold-ML-DSA-87": {
+        "calldata_gas_at_16_per_byte": 75568,
+        "daily_gas": {
+          "hourly": 1813632,
+          "per-minute": 108817920
+        },
+        "kind": "threshold",
+        "report_bytes": 4723,
+        "report_bytes_with_keys": 7315
+      }
+    },
+    "Wormhole-19": {
+      "ECDSA-P-256": {
+        "calldata_gas_at_16_per_byte": 14848,
+        "daily_gas": {
+          "hourly": 356352,
+          "per-minute": 21381120
+        },
+        "kind": "per-signer",
+        "report_bytes": 928,
+        "report_bytes_with_keys": 1357
+      },
+      "ECDSA-secp256k1": {
+        "calldata_gas_at_16_per_byte": 15056,
+        "daily_gas": {
+          "hourly": 361344,
+          "per-minute": 21680640
+        },
+        "kind": "per-signer",
+        "report_bytes": 941,
+        "report_bytes_with_keys": 1370
+      },
+      "Ed25519": {
+        "calldata_gas_at_16_per_byte": 14848,
+        "daily_gas": {
+          "hourly": 356352,
+          "per-minute": 21381120
+        },
+        "kind": "per-signer",
+        "report_bytes": 928,
+        "report_bytes_with_keys": 1344
+      },
+      "FROST-Ed25519": {
+        "calldata_gas_at_16_per_byte": 2560,
+        "daily_gas": {
+          "hourly": 61440,
+          "per-minute": 3686400
+        },
+        "kind": "threshold",
+        "report_bytes": 160,
+        "report_bytes_with_keys": 192
+      },
+      "ML-DSA-44": {
+        "calldata_gas_at_16_per_byte": 504896,
+        "daily_gas": {
+          "hourly": 12117504,
+          "per-minute": 727050240
+        },
+        "kind": "per-signer",
+        "report_bytes": 31556,
+        "report_bytes_with_keys": 48612
+      },
+      "ML-DSA-65": {
+        "calldata_gas_at_16_per_byte": 689808,
+        "daily_gas": {
+          "hourly": 16555392,
+          "per-minute": 993323520
+        },
+        "kind": "per-signer",
+        "report_bytes": 43113,
+        "report_bytes_with_keys": 68489
+      },
+      "ML-DSA-87": {
+        "calldata_gas_at_16_per_byte": 963952,
+        "daily_gas": {
+          "hourly": 23134848,
+          "per-minute": 1388090880
+        },
+        "kind": "per-signer",
+        "report_bytes": 60247,
+        "report_bytes_with_keys": 93943
+      },
+      "SLH-DSA-128f": {
+        "calldata_gas_at_16_per_byte": 3555840,
+        "daily_gas": {
+          "hourly": 85340160,
+          "per-minute": 5120409600
+        },
+        "kind": "per-signer",
+        "report_bytes": 222240,
+        "report_bytes_with_keys": 222656
+      },
+      "SLH-DSA-128s": {
+        "calldata_gas_at_16_per_byte": 1635584,
+        "daily_gas": {
+          "hourly": 39254016,
+          "per-minute": 2355240960
+        },
+        "kind": "per-signer",
+        "report_bytes": 102224,
+        "report_bytes_with_keys": 102640
+      },
+      "SLH-DSA-192f": {
+        "calldata_gas_at_16_per_byte": 7419648,
+        "daily_gas": {
+          "hourly": 178071552,
+          "per-minute": 10684293120
+        },
+        "kind": "per-signer",
+        "report_bytes": 463728,
+        "report_bytes_with_keys": 464352
+      },
+      "SLH-DSA-192s": {
+        "calldata_gas_at_16_per_byte": 3376128,
+        "daily_gas": {
+          "hourly": 81027072,
+          "per-minute": 4861624320
+        },
+        "kind": "per-signer",
+        "report_bytes": 211008,
+        "report_bytes_with_keys": 211632
+      },
+      "SLH-DSA-256f": {
+        "calldata_gas_at_16_per_byte": 10371584,
+        "daily_gas": {
+          "hourly": 248918016,
+          "per-minute": 14935080960
+        },
+        "kind": "per-signer",
+        "report_bytes": 648224,
+        "report_bytes_with_keys": 649056
+      },
+      "SLH-DSA-256s": {
+        "calldata_gas_at_16_per_byte": 6198272,
+        "daily_gas": {
+          "hourly": 148758528,
+          "per-minute": 8925511680
+        },
+        "kind": "per-signer",
+        "report_bytes": 387392,
+        "report_bytes_with_keys": 388224
+      },
+      "Schnorr-aggregated": {
+        "calldata_gas_at_16_per_byte": 2560,
+        "daily_gas": {
+          "hourly": 61440,
+          "per-minute": 3686400
+        },
+        "kind": "threshold",
+        "report_bytes": 160,
+        "report_bytes_with_keys": 192
+      },
+      "Schnorr-secp256k1": {
+        "calldata_gas_at_16_per_byte": 14848,
+        "daily_gas": {
+          "hourly": 356352,
+          "per-minute": 21381120
+        },
+        "kind": "per-signer",
+        "report_bytes": 928,
+        "report_bytes_with_keys": 1344
+      },
+      "Threshold-ECDSA-secp256k1": {
+        "calldata_gas_at_16_per_byte": 2560,
+        "daily_gas": {
+          "hourly": 61440,
+          "per-minute": 3686400
+        },
+        "kind": "threshold",
+        "report_bytes": 160,
+        "report_bytes_with_keys": 193
+      },
+      "Threshold-ML-DSA-87": {
+        "calldata_gas_at_16_per_byte": 75568,
+        "daily_gas": {
+          "hourly": 1813632,
+          "per-minute": 108817920
+        },
+        "kind": "threshold",
+        "report_bytes": 4723,
+        "report_bytes_with_keys": 7315
+      }
+    },
+    "XRPL-single": {
+      "ECDSA-P-256": {
+        "calldata_gas_at_16_per_byte": 2560,
+        "daily_gas": {
+          "hourly": 61440,
+          "per-minute": 3686400
+        },
+        "kind": "per-signer",
+        "report_bytes": 160,
+        "report_bytes_with_keys": 193
+      },
+      "ECDSA-secp256k1": {
+        "calldata_gas_at_16_per_byte": 2576,
+        "daily_gas": {
+          "hourly": 61824,
+          "per-minute": 3709440
+        },
+        "kind": "per-signer",
+        "report_bytes": 161,
+        "report_bytes_with_keys": 194
+      },
+      "Ed25519": {
+        "calldata_gas_at_16_per_byte": 2560,
+        "daily_gas": {
+          "hourly": 61440,
+          "per-minute": 3686400
+        },
+        "kind": "per-signer",
+        "report_bytes": 160,
+        "report_bytes_with_keys": 192
+      },
+      "FROST-Ed25519": {
+        "calldata_gas_at_16_per_byte": 2560,
+        "daily_gas": {
+          "hourly": 61440,
+          "per-minute": 3686400
+        },
+        "kind": "threshold",
+        "report_bytes": 160,
+        "report_bytes_with_keys": 192
+      },
+      "ML-DSA-44": {
+        "calldata_gas_at_16_per_byte": 40256,
+        "daily_gas": {
+          "hourly": 966144,
+          "per-minute": 57968640
+        },
+        "kind": "per-signer",
+        "report_bytes": 2516,
+        "report_bytes_with_keys": 3828
+      },
+      "ML-DSA-65": {
+        "calldata_gas_at_16_per_byte": 54480,
+        "daily_gas": {
+          "hourly": 1307520,
+          "per-minute": 78451200
+        },
+        "kind": "per-signer",
+        "report_bytes": 3405,
+        "report_bytes_with_keys": 5357
+      },
+      "ML-DSA-87": {
+        "calldata_gas_at_16_per_byte": 75568,
+        "daily_gas": {
+          "hourly": 1813632,
+          "per-minute": 108817920
+        },
+        "kind": "per-signer",
+        "report_bytes": 4723,
+        "report_bytes_with_keys": 7315
+      },
+      "SLH-DSA-128f": {
+        "calldata_gas_at_16_per_byte": 274944,
+        "daily_gas": {
+          "hourly": 6598656,
+          "per-minute": 395919360
+        },
+        "kind": "per-signer",
+        "report_bytes": 17184,
+        "report_bytes_with_keys": 17216
+      },
+      "SLH-DSA-128s": {
+        "calldata_gas_at_16_per_byte": 127232,
+        "daily_gas": {
+          "hourly": 3053568,
+          "per-minute": 183214080
+        },
+        "kind": "per-signer",
+        "report_bytes": 7952,
+        "report_bytes_with_keys": 7984
+      },
+      "SLH-DSA-192f": {
+        "calldata_gas_at_16_per_byte": 572160,
+        "daily_gas": {
+          "hourly": 13731840,
+          "per-minute": 823910400
+        },
+        "kind": "per-signer",
+        "report_bytes": 35760,
+        "report_bytes_with_keys": 35808
+      },
+      "SLH-DSA-192s": {
+        "calldata_gas_at_16_per_byte": 261120,
+        "daily_gas": {
+          "hourly": 6266880,
+          "per-minute": 376012800
+        },
+        "kind": "per-signer",
+        "report_bytes": 16320,
+        "report_bytes_with_keys": 16368
+      },
+      "SLH-DSA-256f": {
+        "calldata_gas_at_16_per_byte": 799232,
+        "daily_gas": {
+          "hourly": 19181568,
+          "per-minute": 1150894080
+        },
+        "kind": "per-signer",
+        "report_bytes": 49952,
+        "report_bytes_with_keys": 50016
+      },
+      "SLH-DSA-256s": {
+        "calldata_gas_at_16_per_byte": 478208,
+        "daily_gas": {
+          "hourly": 11476992,
+          "per-minute": 688619520
+        },
+        "kind": "per-signer",
+        "report_bytes": 29888,
+        "report_bytes_with_keys": 29952
+      },
+      "Schnorr-aggregated": {
+        "calldata_gas_at_16_per_byte": 2560,
+        "daily_gas": {
+          "hourly": 61440,
+          "per-minute": 3686400
+        },
+        "kind": "threshold",
+        "report_bytes": 160,
+        "report_bytes_with_keys": 192
+      },
+      "Schnorr-secp256k1": {
+        "calldata_gas_at_16_per_byte": 2560,
+        "daily_gas": {
+          "hourly": 61440,
+          "per-minute": 3686400
+        },
+        "kind": "per-signer",
+        "report_bytes": 160,
+        "report_bytes_with_keys": 192
+      },
+      "Threshold-ECDSA-secp256k1": {
+        "calldata_gas_at_16_per_byte": 2560,
+        "daily_gas": {
+          "hourly": 61440,
+          "per-minute": 3686400
+        },
+        "kind": "threshold",
+        "report_bytes": 160,
+        "report_bytes_with_keys": 193
+      },
+      "Threshold-ML-DSA-87": {
+        "calldata_gas_at_16_per_byte": 75568,
+        "daily_gas": {
+          "hourly": 1813632,
+          "per-minute": 108817920
+        },
+        "kind": "threshold",
+        "report_bytes": 4723,
+        "report_bytes_with_keys": 7315
+      }
+    }
+  },
+  "oracle_designs": {
+    "API3-dAPI": {
+      "aggregation": "beacon-set aggregation of constituent beacon values and timestamps (function not stated in the docs)",
+      "freshness": "deviation threshold and heartbeat interval trigger updates",
+      "gap": "The signature algorithm is NOT named in the docs; ECDSA secp256k1 is an inference only and is NOT asserted here. The aggregation function (median vs mean) is not stated in the docs.",
+      "quorum_rule": "beacon set aggregates multiple first-party beacons; no quorum number stated in the docs",
+      "signing_offchain": "signed by the airnode wallet (algorithm NOT named in the docs)",
+      "signing_onchain": "signed data verified on-chain via Api3ServerV1 (updateBeaconWithSignedData)"
+    },
+    "Chainlink-OCR": {
+      "aggregation": "median of observations, exposed with block timestamp and round ID",
+      "freshness": "deviation threshold + heartbeat threshold trigger new rounds",
+      "gap": "Per-feed deviation/heartbeat numbers (e.g. ETH/USD 0.5%/1h) are not in the docs text and are not cited here. No Data Feeds timelock was found in the docs.",
+      "quorum_rule": "n = 3f+1; a report signed by f+1 oracles is attested",
+      "signing_offchain": "Ed25519 (EdDSA) observations",
+      "signing_onchain": "ECDSA secp256k1 on Ethereum; Ed25519 on Solana"
+    },
+    "Chronicle-Scribe": {
+      "aggregation": "Schnorr key/signature aggregation (single super-signature however many signers)",
+      "freshness": "not stated on the primary docs page checked",
+      "gap": "Quorum/threshold numbers, the curve used, and the optimistic-update challenge period were not on the primary docs page and are not cited here.",
+      "quorum_rule": "not stated on the primary docs page checked",
+      "signing_offchain": "aggregated Schnorr signatures into one super-signature",
+      "signing_onchain": "super-signature authenticated via ECDSA"
+    },
+    "Pyth-Pro": {
+      "aggregation": "median prices, confidence intervals from interquartile range, stale publisher data removed",
+      "freshness": "verifyUpdate checks signature and fee but NOT age; integrators must enforce a freshness threshold (getPriceNoOlderThan)",
+      "gap": "The 3-votes-per-publisher aggregation detail is from the Pyth whitepaper v2.0 (search-verified, not opened directly).",
+      "quorum_rule": "3 of 5 routers (since 26 Aug 2026); before that, Wormhole guardians 13 of 19",
+      "signing_offchain": "ECDSA secp256k1 (5 routers sign a Merkle root of aggregates)",
+      "signing_onchain": "ECDSA secp256k1, 3-of-5 router signatures"
+    },
+    "RedStone-Pull": {
+      "aggregation": "median by default (aggregateValues); timestamp validation (isTimestampValid)",
+      "freshness": "timestamp validation is configurable per integration",
+      "gap": "The default signing algorithm is NOT named in the docs page checked; ECDSA secp256k1 as the default is an inference only and is NOT asserted here.",
+      "quorum_rule": "configurable unique-signer threshold (getUniqueSignersThreshold)",
+      "signing_offchain": "algorithm NOT named on the docs page checked (vendor lists ECDSA, Ed25519, BLS threshold as supported)",
+      "signing_onchain": "signatures verified on-chain against an authorised-signer list"
+    },
+    "XRPL-Price-Oracle": {
+      "aggregation": "get_aggregate_price returns mean, median, and trimmed mean (trim 1-25%)",
+      "freshness": "LastUpdateTime must be within 300 seconds (5 minutes) of the ledger's close time; pairs omitted from an update are removed as out of date",
+      "gap": "One Oracle object holds up to 10 asset pairs. Mainnet enablement date not verified from xrpl.org in this pack.",
+      "quorum_rule": "no in-protocol quorum: one Owner per Oracle object; consumers aggregate across 1-200 oracles",
+      "signing_offchain": "none per price: an OracleSet transaction is signed with the Owner account's key (secp256k1 or Ed25519)",
+      "signing_onchain": "OracleSet transaction signature; multi-signing recommended on the Owner account"
+    }
+  },
+  "report_sizes": {
+    "DON-19": {
+      "ECDSA-P-256": {
+        "basis": "96B header + 7 x 64B ECDSA-P-256 signature (keys in on-chain config)",
+        "bytes": 544,
+        "bytes_with_keys": 775,
+        "kind": "per-signer"
+      },
+      "ECDSA-secp256k1": {
+        "basis": "96B header + 7 x 65B ECDSA-secp256k1 signature (keys in on-chain config)",
+        "bytes": 551,
+        "bytes_with_keys": 782,
+        "kind": "per-signer"
+      },
+      "Ed25519": {
+        "basis": "96B header + 7 x 64B Ed25519 signature (keys in on-chain config)",
+        "bytes": 544,
+        "bytes_with_keys": 768,
+        "kind": "per-signer"
+      },
+      "FROST-Ed25519": {
+        "basis": "96B header + 1 x 64B FROST-Ed25519 signature (keys in on-chain config)",
+        "bytes": 160,
+        "bytes_with_keys": 192,
+        "kind": "threshold"
+      },
+      "ML-DSA-44": {
+        "basis": "96B header + 7 x 2420B ML-DSA-44 signature (keys in on-chain config)",
+        "bytes": 17036,
+        "bytes_with_keys": 26220,
+        "kind": "per-signer"
+      },
+      "ML-DSA-65": {
+        "basis": "96B header + 7 x 3309B ML-DSA-65 signature (keys in on-chain config)",
+        "bytes": 23259,
+        "bytes_with_keys": 36923,
+        "kind": "per-signer"
+      },
+      "ML-DSA-87": {
+        "basis": "96B header + 7 x 4627B ML-DSA-87 signature (keys in on-chain config)",
+        "bytes": 32485,
+        "bytes_with_keys": 50629,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-128f": {
+        "basis": "96B header + 7 x 17088B SLH-DSA-128f signature (keys in on-chain config)",
+        "bytes": 119712,
+        "bytes_with_keys": 119936,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-128s": {
+        "basis": "96B header + 7 x 7856B SLH-DSA-128s signature (keys in on-chain config)",
+        "bytes": 55088,
+        "bytes_with_keys": 55312,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-192f": {
+        "basis": "96B header + 7 x 35664B SLH-DSA-192f signature (keys in on-chain config)",
+        "bytes": 249744,
+        "bytes_with_keys": 250080,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-192s": {
+        "basis": "96B header + 7 x 16224B SLH-DSA-192s signature (keys in on-chain config)",
+        "bytes": 113664,
+        "bytes_with_keys": 114000,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-256f": {
+        "basis": "96B header + 7 x 49856B SLH-DSA-256f signature (keys in on-chain config)",
+        "bytes": 349088,
+        "bytes_with_keys": 349536,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-256s": {
+        "basis": "96B header + 7 x 29792B SLH-DSA-256s signature (keys in on-chain config)",
+        "bytes": 208640,
+        "bytes_with_keys": 209088,
+        "kind": "per-signer"
+      },
+      "Schnorr-aggregated": {
+        "basis": "96B header + 1 x 64B Schnorr-aggregated signature (keys in on-chain config)",
+        "bytes": 160,
+        "bytes_with_keys": 192,
+        "kind": "threshold"
+      },
+      "Schnorr-secp256k1": {
+        "basis": "96B header + 7 x 64B Schnorr-secp256k1 signature (keys in on-chain config)",
+        "bytes": 544,
+        "bytes_with_keys": 768,
+        "kind": "per-signer"
+      },
+      "Threshold-ECDSA-secp256k1": {
+        "basis": "96B header + 1 x 64B Threshold-ECDSA-secp256k1 signature (keys in on-chain config)",
+        "bytes": 160,
+        "bytes_with_keys": 193,
+        "kind": "threshold"
+      },
+      "Threshold-ML-DSA-87": {
+        "basis": "96B header + 1 x 4627B Threshold-ML-DSA-87 signature (keys in on-chain config)",
+        "bytes": 4723,
+        "bytes_with_keys": 7315,
+        "kind": "threshold"
+      }
+    },
+    "DON-31": {
+      "ECDSA-P-256": {
+        "basis": "96B header + 11 x 64B ECDSA-P-256 signature (keys in on-chain config)",
+        "bytes": 800,
+        "bytes_with_keys": 1163,
+        "kind": "per-signer"
+      },
+      "ECDSA-secp256k1": {
+        "basis": "96B header + 11 x 65B ECDSA-secp256k1 signature (keys in on-chain config)",
+        "bytes": 811,
+        "bytes_with_keys": 1174,
+        "kind": "per-signer"
+      },
+      "Ed25519": {
+        "basis": "96B header + 11 x 64B Ed25519 signature (keys in on-chain config)",
+        "bytes": 800,
+        "bytes_with_keys": 1152,
+        "kind": "per-signer"
+      },
+      "FROST-Ed25519": {
+        "basis": "96B header + 1 x 64B FROST-Ed25519 signature (keys in on-chain config)",
+        "bytes": 160,
+        "bytes_with_keys": 192,
+        "kind": "threshold"
+      },
+      "ML-DSA-44": {
+        "basis": "96B header + 11 x 2420B ML-DSA-44 signature (keys in on-chain config)",
+        "bytes": 26716,
+        "bytes_with_keys": 41148,
+        "kind": "per-signer"
+      },
+      "ML-DSA-65": {
+        "basis": "96B header + 11 x 3309B ML-DSA-65 signature (keys in on-chain config)",
+        "bytes": 36495,
+        "bytes_with_keys": 57967,
+        "kind": "per-signer"
+      },
+      "ML-DSA-87": {
+        "basis": "96B header + 11 x 4627B ML-DSA-87 signature (keys in on-chain config)",
+        "bytes": 50993,
+        "bytes_with_keys": 79505,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-128f": {
+        "basis": "96B header + 11 x 17088B SLH-DSA-128f signature (keys in on-chain config)",
+        "bytes": 188064,
+        "bytes_with_keys": 188416,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-128s": {
+        "basis": "96B header + 11 x 7856B SLH-DSA-128s signature (keys in on-chain config)",
+        "bytes": 86512,
+        "bytes_with_keys": 86864,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-192f": {
+        "basis": "96B header + 11 x 35664B SLH-DSA-192f signature (keys in on-chain config)",
+        "bytes": 392400,
+        "bytes_with_keys": 392928,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-192s": {
+        "basis": "96B header + 11 x 16224B SLH-DSA-192s signature (keys in on-chain config)",
+        "bytes": 178560,
+        "bytes_with_keys": 179088,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-256f": {
+        "basis": "96B header + 11 x 49856B SLH-DSA-256f signature (keys in on-chain config)",
+        "bytes": 548512,
+        "bytes_with_keys": 549216,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-256s": {
+        "basis": "96B header + 11 x 29792B SLH-DSA-256s signature (keys in on-chain config)",
+        "bytes": 327808,
+        "bytes_with_keys": 328512,
+        "kind": "per-signer"
+      },
+      "Schnorr-aggregated": {
+        "basis": "96B header + 1 x 64B Schnorr-aggregated signature (keys in on-chain config)",
+        "bytes": 160,
+        "bytes_with_keys": 192,
+        "kind": "threshold"
+      },
+      "Schnorr-secp256k1": {
+        "basis": "96B header + 11 x 64B Schnorr-secp256k1 signature (keys in on-chain config)",
+        "bytes": 800,
+        "bytes_with_keys": 1152,
+        "kind": "per-signer"
+      },
+      "Threshold-ECDSA-secp256k1": {
+        "basis": "96B header + 1 x 64B Threshold-ECDSA-secp256k1 signature (keys in on-chain config)",
+        "bytes": 160,
+        "bytes_with_keys": 193,
+        "kind": "threshold"
+      },
+      "Threshold-ML-DSA-87": {
+        "basis": "96B header + 1 x 4627B Threshold-ML-DSA-87 signature (keys in on-chain config)",
+        "bytes": 4723,
+        "bytes_with_keys": 7315,
+        "kind": "threshold"
+      }
+    },
+    "DON-7": {
+      "ECDSA-P-256": {
+        "basis": "96B header + 3 x 64B ECDSA-P-256 signature (keys in on-chain config)",
+        "bytes": 288,
+        "bytes_with_keys": 387,
+        "kind": "per-signer"
+      },
+      "ECDSA-secp256k1": {
+        "basis": "96B header + 3 x 65B ECDSA-secp256k1 signature (keys in on-chain config)",
+        "bytes": 291,
+        "bytes_with_keys": 390,
+        "kind": "per-signer"
+      },
+      "Ed25519": {
+        "basis": "96B header + 3 x 64B Ed25519 signature (keys in on-chain config)",
+        "bytes": 288,
+        "bytes_with_keys": 384,
+        "kind": "per-signer"
+      },
+      "FROST-Ed25519": {
+        "basis": "96B header + 1 x 64B FROST-Ed25519 signature (keys in on-chain config)",
+        "bytes": 160,
+        "bytes_with_keys": 192,
+        "kind": "threshold"
+      },
+      "ML-DSA-44": {
+        "basis": "96B header + 3 x 2420B ML-DSA-44 signature (keys in on-chain config)",
+        "bytes": 7356,
+        "bytes_with_keys": 11292,
+        "kind": "per-signer"
+      },
+      "ML-DSA-65": {
+        "basis": "96B header + 3 x 3309B ML-DSA-65 signature (keys in on-chain config)",
+        "bytes": 10023,
+        "bytes_with_keys": 15879,
+        "kind": "per-signer"
+      },
+      "ML-DSA-87": {
+        "basis": "96B header + 3 x 4627B ML-DSA-87 signature (keys in on-chain config)",
+        "bytes": 13977,
+        "bytes_with_keys": 21753,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-128f": {
+        "basis": "96B header + 3 x 17088B SLH-DSA-128f signature (keys in on-chain config)",
+        "bytes": 51360,
+        "bytes_with_keys": 51456,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-128s": {
+        "basis": "96B header + 3 x 7856B SLH-DSA-128s signature (keys in on-chain config)",
+        "bytes": 23664,
+        "bytes_with_keys": 23760,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-192f": {
+        "basis": "96B header + 3 x 35664B SLH-DSA-192f signature (keys in on-chain config)",
+        "bytes": 107088,
+        "bytes_with_keys": 107232,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-192s": {
+        "basis": "96B header + 3 x 16224B SLH-DSA-192s signature (keys in on-chain config)",
+        "bytes": 48768,
+        "bytes_with_keys": 48912,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-256f": {
+        "basis": "96B header + 3 x 49856B SLH-DSA-256f signature (keys in on-chain config)",
+        "bytes": 149664,
+        "bytes_with_keys": 149856,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-256s": {
+        "basis": "96B header + 3 x 29792B SLH-DSA-256s signature (keys in on-chain config)",
+        "bytes": 89472,
+        "bytes_with_keys": 89664,
+        "kind": "per-signer"
+      },
+      "Schnorr-aggregated": {
+        "basis": "96B header + 1 x 64B Schnorr-aggregated signature (keys in on-chain config)",
+        "bytes": 160,
+        "bytes_with_keys": 192,
+        "kind": "threshold"
+      },
+      "Schnorr-secp256k1": {
+        "basis": "96B header + 3 x 64B Schnorr-secp256k1 signature (keys in on-chain config)",
+        "bytes": 288,
+        "bytes_with_keys": 384,
+        "kind": "per-signer"
+      },
+      "Threshold-ECDSA-secp256k1": {
+        "basis": "96B header + 1 x 64B Threshold-ECDSA-secp256k1 signature (keys in on-chain config)",
+        "bytes": 160,
+        "bytes_with_keys": 193,
+        "kind": "threshold"
+      },
+      "Threshold-ML-DSA-87": {
+        "basis": "96B header + 1 x 4627B Threshold-ML-DSA-87 signature (keys in on-chain config)",
+        "bytes": 4723,
+        "bytes_with_keys": 7315,
+        "kind": "threshold"
+      }
+    },
+    "Pyth-5": {
+      "ECDSA-P-256": {
+        "basis": "96B header + 3 x 64B ECDSA-P-256 signature (keys in on-chain config)",
+        "bytes": 288,
+        "bytes_with_keys": 387,
+        "kind": "per-signer"
+      },
+      "ECDSA-secp256k1": {
+        "basis": "96B header + 3 x 65B ECDSA-secp256k1 signature (keys in on-chain config)",
+        "bytes": 291,
+        "bytes_with_keys": 390,
+        "kind": "per-signer"
+      },
+      "Ed25519": {
+        "basis": "96B header + 3 x 64B Ed25519 signature (keys in on-chain config)",
+        "bytes": 288,
+        "bytes_with_keys": 384,
+        "kind": "per-signer"
+      },
+      "FROST-Ed25519": {
+        "basis": "96B header + 1 x 64B FROST-Ed25519 signature (keys in on-chain config)",
+        "bytes": 160,
+        "bytes_with_keys": 192,
+        "kind": "threshold"
+      },
+      "ML-DSA-44": {
+        "basis": "96B header + 3 x 2420B ML-DSA-44 signature (keys in on-chain config)",
+        "bytes": 7356,
+        "bytes_with_keys": 11292,
+        "kind": "per-signer"
+      },
+      "ML-DSA-65": {
+        "basis": "96B header + 3 x 3309B ML-DSA-65 signature (keys in on-chain config)",
+        "bytes": 10023,
+        "bytes_with_keys": 15879,
+        "kind": "per-signer"
+      },
+      "ML-DSA-87": {
+        "basis": "96B header + 3 x 4627B ML-DSA-87 signature (keys in on-chain config)",
+        "bytes": 13977,
+        "bytes_with_keys": 21753,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-128f": {
+        "basis": "96B header + 3 x 17088B SLH-DSA-128f signature (keys in on-chain config)",
+        "bytes": 51360,
+        "bytes_with_keys": 51456,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-128s": {
+        "basis": "96B header + 3 x 7856B SLH-DSA-128s signature (keys in on-chain config)",
+        "bytes": 23664,
+        "bytes_with_keys": 23760,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-192f": {
+        "basis": "96B header + 3 x 35664B SLH-DSA-192f signature (keys in on-chain config)",
+        "bytes": 107088,
+        "bytes_with_keys": 107232,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-192s": {
+        "basis": "96B header + 3 x 16224B SLH-DSA-192s signature (keys in on-chain config)",
+        "bytes": 48768,
+        "bytes_with_keys": 48912,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-256f": {
+        "basis": "96B header + 3 x 49856B SLH-DSA-256f signature (keys in on-chain config)",
+        "bytes": 149664,
+        "bytes_with_keys": 149856,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-256s": {
+        "basis": "96B header + 3 x 29792B SLH-DSA-256s signature (keys in on-chain config)",
+        "bytes": 89472,
+        "bytes_with_keys": 89664,
+        "kind": "per-signer"
+      },
+      "Schnorr-aggregated": {
+        "basis": "96B header + 1 x 64B Schnorr-aggregated signature (keys in on-chain config)",
+        "bytes": 160,
+        "bytes_with_keys": 192,
+        "kind": "threshold"
+      },
+      "Schnorr-secp256k1": {
+        "basis": "96B header + 3 x 64B Schnorr-secp256k1 signature (keys in on-chain config)",
+        "bytes": 288,
+        "bytes_with_keys": 384,
+        "kind": "per-signer"
+      },
+      "Threshold-ECDSA-secp256k1": {
+        "basis": "96B header + 1 x 64B Threshold-ECDSA-secp256k1 signature (keys in on-chain config)",
+        "bytes": 160,
+        "bytes_with_keys": 193,
+        "kind": "threshold"
+      },
+      "Threshold-ML-DSA-87": {
+        "basis": "96B header + 1 x 4627B Threshold-ML-DSA-87 signature (keys in on-chain config)",
+        "bytes": 4723,
+        "bytes_with_keys": 7315,
+        "kind": "threshold"
+      }
+    },
+    "Wormhole-19": {
+      "ECDSA-P-256": {
+        "basis": "96B header + 13 x 64B ECDSA-P-256 signature (keys in on-chain config)",
+        "bytes": 928,
+        "bytes_with_keys": 1357,
+        "kind": "per-signer"
+      },
+      "ECDSA-secp256k1": {
+        "basis": "96B header + 13 x 65B ECDSA-secp256k1 signature (keys in on-chain config)",
+        "bytes": 941,
+        "bytes_with_keys": 1370,
+        "kind": "per-signer"
+      },
+      "Ed25519": {
+        "basis": "96B header + 13 x 64B Ed25519 signature (keys in on-chain config)",
+        "bytes": 928,
+        "bytes_with_keys": 1344,
+        "kind": "per-signer"
+      },
+      "FROST-Ed25519": {
+        "basis": "96B header + 1 x 64B FROST-Ed25519 signature (keys in on-chain config)",
+        "bytes": 160,
+        "bytes_with_keys": 192,
+        "kind": "threshold"
+      },
+      "ML-DSA-44": {
+        "basis": "96B header + 13 x 2420B ML-DSA-44 signature (keys in on-chain config)",
+        "bytes": 31556,
+        "bytes_with_keys": 48612,
+        "kind": "per-signer"
+      },
+      "ML-DSA-65": {
+        "basis": "96B header + 13 x 3309B ML-DSA-65 signature (keys in on-chain config)",
+        "bytes": 43113,
+        "bytes_with_keys": 68489,
+        "kind": "per-signer"
+      },
+      "ML-DSA-87": {
+        "basis": "96B header + 13 x 4627B ML-DSA-87 signature (keys in on-chain config)",
+        "bytes": 60247,
+        "bytes_with_keys": 93943,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-128f": {
+        "basis": "96B header + 13 x 17088B SLH-DSA-128f signature (keys in on-chain config)",
+        "bytes": 222240,
+        "bytes_with_keys": 222656,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-128s": {
+        "basis": "96B header + 13 x 7856B SLH-DSA-128s signature (keys in on-chain config)",
+        "bytes": 102224,
+        "bytes_with_keys": 102640,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-192f": {
+        "basis": "96B header + 13 x 35664B SLH-DSA-192f signature (keys in on-chain config)",
+        "bytes": 463728,
+        "bytes_with_keys": 464352,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-192s": {
+        "basis": "96B header + 13 x 16224B SLH-DSA-192s signature (keys in on-chain config)",
+        "bytes": 211008,
+        "bytes_with_keys": 211632,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-256f": {
+        "basis": "96B header + 13 x 49856B SLH-DSA-256f signature (keys in on-chain config)",
+        "bytes": 648224,
+        "bytes_with_keys": 649056,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-256s": {
+        "basis": "96B header + 13 x 29792B SLH-DSA-256s signature (keys in on-chain config)",
+        "bytes": 387392,
+        "bytes_with_keys": 388224,
+        "kind": "per-signer"
+      },
+      "Schnorr-aggregated": {
+        "basis": "96B header + 1 x 64B Schnorr-aggregated signature (keys in on-chain config)",
+        "bytes": 160,
+        "bytes_with_keys": 192,
+        "kind": "threshold"
+      },
+      "Schnorr-secp256k1": {
+        "basis": "96B header + 13 x 64B Schnorr-secp256k1 signature (keys in on-chain config)",
+        "bytes": 928,
+        "bytes_with_keys": 1344,
+        "kind": "per-signer"
+      },
+      "Threshold-ECDSA-secp256k1": {
+        "basis": "96B header + 1 x 64B Threshold-ECDSA-secp256k1 signature (keys in on-chain config)",
+        "bytes": 160,
+        "bytes_with_keys": 193,
+        "kind": "threshold"
+      },
+      "Threshold-ML-DSA-87": {
+        "basis": "96B header + 1 x 4627B Threshold-ML-DSA-87 signature (keys in on-chain config)",
+        "bytes": 4723,
+        "bytes_with_keys": 7315,
+        "kind": "threshold"
+      }
+    },
+    "XRPL-single": {
+      "ECDSA-P-256": {
+        "basis": "96B header + 1 x 64B ECDSA-P-256 signature (keys in on-chain config)",
+        "bytes": 160,
+        "bytes_with_keys": 193,
+        "kind": "per-signer"
+      },
+      "ECDSA-secp256k1": {
+        "basis": "96B header + 1 x 65B ECDSA-secp256k1 signature (keys in on-chain config)",
+        "bytes": 161,
+        "bytes_with_keys": 194,
+        "kind": "per-signer"
+      },
+      "Ed25519": {
+        "basis": "96B header + 1 x 64B Ed25519 signature (keys in on-chain config)",
+        "bytes": 160,
+        "bytes_with_keys": 192,
+        "kind": "per-signer"
+      },
+      "FROST-Ed25519": {
+        "basis": "96B header + 1 x 64B FROST-Ed25519 signature (keys in on-chain config)",
+        "bytes": 160,
+        "bytes_with_keys": 192,
+        "kind": "threshold"
+      },
+      "ML-DSA-44": {
+        "basis": "96B header + 1 x 2420B ML-DSA-44 signature (keys in on-chain config)",
+        "bytes": 2516,
+        "bytes_with_keys": 3828,
+        "kind": "per-signer"
+      },
+      "ML-DSA-65": {
+        "basis": "96B header + 1 x 3309B ML-DSA-65 signature (keys in on-chain config)",
+        "bytes": 3405,
+        "bytes_with_keys": 5357,
+        "kind": "per-signer"
+      },
+      "ML-DSA-87": {
+        "basis": "96B header + 1 x 4627B ML-DSA-87 signature (keys in on-chain config)",
+        "bytes": 4723,
+        "bytes_with_keys": 7315,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-128f": {
+        "basis": "96B header + 1 x 17088B SLH-DSA-128f signature (keys in on-chain config)",
+        "bytes": 17184,
+        "bytes_with_keys": 17216,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-128s": {
+        "basis": "96B header + 1 x 7856B SLH-DSA-128s signature (keys in on-chain config)",
+        "bytes": 7952,
+        "bytes_with_keys": 7984,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-192f": {
+        "basis": "96B header + 1 x 35664B SLH-DSA-192f signature (keys in on-chain config)",
+        "bytes": 35760,
+        "bytes_with_keys": 35808,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-192s": {
+        "basis": "96B header + 1 x 16224B SLH-DSA-192s signature (keys in on-chain config)",
+        "bytes": 16320,
+        "bytes_with_keys": 16368,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-256f": {
+        "basis": "96B header + 1 x 49856B SLH-DSA-256f signature (keys in on-chain config)",
+        "bytes": 49952,
+        "bytes_with_keys": 50016,
+        "kind": "per-signer"
+      },
+      "SLH-DSA-256s": {
+        "basis": "96B header + 1 x 29792B SLH-DSA-256s signature (keys in on-chain config)",
+        "bytes": 29888,
+        "bytes_with_keys": 29952,
+        "kind": "per-signer"
+      },
+      "Schnorr-aggregated": {
+        "basis": "96B header + 1 x 64B Schnorr-aggregated signature (keys in on-chain config)",
+        "bytes": 160,
+        "bytes_with_keys": 192,
+        "kind": "threshold"
+      },
+      "Schnorr-secp256k1": {
+        "basis": "96B header + 1 x 64B Schnorr-secp256k1 signature (keys in on-chain config)",
+        "bytes": 160,
+        "bytes_with_keys": 192,
+        "kind": "per-signer"
+      },
+      "Threshold-ECDSA-secp256k1": {
+        "basis": "96B header + 1 x 64B Threshold-ECDSA-secp256k1 signature (keys in on-chain config)",
+        "bytes": 160,
+        "bytes_with_keys": 193,
+        "kind": "threshold"
+      },
+      "Threshold-ML-DSA-87": {
+        "basis": "96B header + 1 x 4627B Threshold-ML-DSA-87 signature (keys in on-chain config)",
+        "bytes": 4723,
+        "bytes_with_keys": 7315,
+        "kind": "threshold"
+      }
+    }
+  },
+  "scaling_basis": {
+    "per-signer": "model-derived: signature payload grows linearly with the quorum (q2/q1); the fixed 96-byte header dilutes the total-report growth, computed per scheme",
+    "threshold": "model-derived: one signature however many signers, so the report size is constant in the quorum (1x)"
+  },
+  "scaling_quorum_3_to_11": {
+    "payload_growth_factor": 3.6666666666666665,
+    "schemes": {
+      "ECDSA-P-256": 2.7777777777777777,
+      "ECDSA-secp256k1": 2.7869415807560136,
+      "Ed25519": 2.7777777777777777,
+      "FROST-Ed25519": 1.0,
+      "ML-DSA-44": 3.6318651441000545,
+      "ML-DSA-65": 3.641125411553427,
+      "ML-DSA-87": 3.648350862130643,
+      "SLH-DSA-128f": 3.661682242990654,
+      "SLH-DSA-128s": 3.655848546315078,
+      "SLH-DSA-192f": 3.6642761093679965,
+      "SLH-DSA-192s": 3.661417322834646,
+      "SLH-DSA-256f": 3.664956168484071,
+      "SLH-DSA-256s": 3.663805436337625,
+      "Schnorr-aggregated": 1.0,
+      "Schnorr-secp256k1": 2.7777777777777777,
+      "Threshold-ECDSA-secp256k1": 1.0,
+      "Threshold-ML-DSA-87": 1.0
+    }
+  },
+  "sig_sizes": {
+    "ECDSA-P-256": {
+      "kind": "per-signer",
+      "pk_bytes": 33,
+      "shor_vulnerable": true,
+      "sig_bytes": 64,
+      "sk_bytes": 32
+    },
+    "ECDSA-secp256k1": {
+      "kind": "per-signer",
+      "pk_bytes": 33,
+      "shor_vulnerable": true,
+      "sig_bytes": 65,
+      "sk_bytes": 32
+    },
+    "Ed25519": {
+      "kind": "per-signer",
+      "pk_bytes": 32,
+      "shor_vulnerable": true,
+      "sig_bytes": 64,
+      "sk_bytes": 32
+    },
+    "FROST-Ed25519": {
+      "kind": "threshold",
+      "pk_bytes": 32,
+      "shor_vulnerable": true,
+      "sig_bytes": 64,
+      "sk_bytes": 32
+    },
+    "ML-DSA-44": {
+      "kind": "per-signer",
+      "pk_bytes": 1312,
+      "shor_vulnerable": false,
+      "sig_bytes": 2420,
+      "sk_bytes": 2560
+    },
+    "ML-DSA-65": {
+      "kind": "per-signer",
+      "pk_bytes": 1952,
+      "shor_vulnerable": false,
+      "sig_bytes": 3309,
+      "sk_bytes": 4032
+    },
+    "ML-DSA-87": {
+      "kind": "per-signer",
+      "pk_bytes": 2592,
+      "shor_vulnerable": false,
+      "sig_bytes": 4627,
+      "sk_bytes": 4896
+    },
+    "SLH-DSA-128f": {
+      "kind": "per-signer",
+      "pk_bytes": 32,
+      "shor_vulnerable": false,
+      "sig_bytes": 17088,
+      "sk_bytes": 64
+    },
+    "SLH-DSA-128s": {
+      "kind": "per-signer",
+      "pk_bytes": 32,
+      "shor_vulnerable": false,
+      "sig_bytes": 7856,
+      "sk_bytes": 64
+    },
+    "SLH-DSA-192f": {
+      "kind": "per-signer",
+      "pk_bytes": 48,
+      "shor_vulnerable": false,
+      "sig_bytes": 35664,
+      "sk_bytes": 96
+    },
+    "SLH-DSA-192s": {
+      "kind": "per-signer",
+      "pk_bytes": 48,
+      "shor_vulnerable": false,
+      "sig_bytes": 16224,
+      "sk_bytes": 96
+    },
+    "SLH-DSA-256f": {
+      "kind": "per-signer",
+      "pk_bytes": 64,
+      "shor_vulnerable": false,
+      "sig_bytes": 49856,
+      "sk_bytes": 128
+    },
+    "SLH-DSA-256s": {
+      "kind": "per-signer",
+      "pk_bytes": 64,
+      "shor_vulnerable": false,
+      "sig_bytes": 29792,
+      "sk_bytes": 128
+    },
+    "Schnorr-aggregated": {
+      "kind": "threshold",
+      "pk_bytes": 32,
+      "shor_vulnerable": true,
+      "sig_bytes": 64,
+      "sk_bytes": 32
+    },
+    "Schnorr-secp256k1": {
+      "kind": "per-signer",
+      "pk_bytes": 32,
+      "shor_vulnerable": true,
+      "sig_bytes": 64,
+      "sk_bytes": 32
+    },
+    "Threshold-ECDSA-secp256k1": {
+      "kind": "threshold",
+      "pk_bytes": 33,
+      "shor_vulnerable": true,
+      "sig_bytes": 64,
+      "sk_bytes": 32
+    },
+    "Threshold-ML-DSA-87": {
+      "kind": "threshold",
+      "pk_bytes": 2592,
+      "shor_vulnerable": false,
+      "sig_bytes": 4627,
+      "sk_bytes": 4896
+    }
+  },
+  "staleness_exposure": {
+    "3600": 3600,
+    "60": 60
+  },
+  "timing_label": "toy-model local timings (pure-Python toy Schnorr signatures, feed aggregation and small-group discrete-log demos); NOT production oracle performance"
+}

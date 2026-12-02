@@ -1,0 +1,75 @@
+=== oracle toy-model self-tests ===
+
+PASS schnorr/valid-signature-verifies
+PASS schnorr/tampered-message-fails
+PASS schnorr/wrong-key-signature-fails
+PASS schnorr/tampered-signature-fails
+PASS schnorr/signature-deterministic
+PASS schnorr/group-order-1013 — p=2027 q=1013
+PASS schnorr/second-keypair-verifies
+PASS schnorr/cross-key-verification-fails — node 1's signature must not verify under node 2's key
+PASS feed/honest-accepted
+PASS feed/honest-median-close-to-true — median=97373.25 true=97412.5
+PASS feed/outlier-absorbed-by-median — a 10x outlier price must not move the median
+PASS feed/forged-observation-dropped
+PASS feed/forged-feed-still-accepted-on-quorum
+PASS feed/price-only-tamper-dropped — changing only the price field must fail the reconstructed-message verification
+PASS feed/timestamp-only-tamper-dropped — changing only the timestamp field must fail the reconstructed-message verification
+PASS feed/duplicate-signer-rejected — five copies of one key must not reach a quorum of 5
+PASS feed/duplicate-signer-counted-once
+PASS feed/fallback-uses-distinct-keys — fallback keys must differ from the primary keys
+PASS feed/below-quorum-rejected
+PASS feed/stale-rejected
+PASS feed/fallback-accepted-when-fresh
+PASS feed/fallback-median-close-to-true
+PASS timelock/early-apply-rejected
+PASS timelock/on-time-apply-accepted
+PASS timelock/early-blocked
+PASS timelock/apply-boundary-exact
+PASS timelock/apply-one-second-early
+PASS toy-dlp/recovered-equals-secret — recovered=415 secret=415
+PASS toy-dlp/beyond-bound-not-found
+PASS toy-dlp/secret-within-group-order
+PASS formula/mldsa-44-sig-2420
+PASS formula/mldsa-65-sig-3309
+PASS formula/mldsa-87-sig-4627
+PASS formula/slhdsa-128s-sig-7856
+PASS formula/slhdsa-256f-sig-49856
+PASS formula/ed25519-sig-64
+PASS formula/ecdsa-secp256k1-sig-65
+PASS formula/frost-sig-64-equals-ed25519
+PASS formula/report-ecdsa-quorum3
+PASS formula/report-ecdsa-quorum11
+PASS formula/report-mldsa87-quorum11
+PASS formula/report-frost-constant-in-quorum
+PASS formula/report-threshold-mldsa-constant-in-quorum
+PASS formula/report-slhdsa256f-quorum11
+PASS formula/quorum-7-3
+PASS formula/quorum-31-11
+PASS formula/scaling-payload-11-over-3
+PASS formula/scaling-threshold-1x
+PASS formula/scaling-ecdsa-total-report
+PASS registry/ECDSA-secp256k1-shor-flag-agrees — class=discrete-log
+PASS registry/ECDSA-P-256-shor-flag-agrees — class=discrete-log
+PASS registry/Ed25519-shor-flag-agrees — class=discrete-log
+PASS registry/Schnorr-secp256k1-shor-flag-agrees — class=discrete-log
+PASS registry/FROST-Ed25519-shor-flag-agrees — class=discrete-log
+PASS registry/Threshold-ECDSA-secp256k1-shor-flag-agrees — class=discrete-log
+PASS registry/Schnorr-aggregated-shor-flag-agrees — class=discrete-log
+PASS registry/Threshold-ML-DSA-87-shor-flag-agrees — class=lattice
+PASS registry/ML-DSA-44-shor-flag-agrees — class=lattice
+PASS registry/ML-DSA-65-shor-flag-agrees — class=lattice
+PASS registry/ML-DSA-87-shor-flag-agrees — class=lattice
+PASS registry/SLH-DSA-128s-shor-flag-agrees — class=hash
+PASS registry/SLH-DSA-128f-shor-flag-agrees — class=hash
+PASS registry/SLH-DSA-192s-shor-flag-agrees — class=hash
+PASS registry/SLH-DSA-192f-shor-flag-agrees — class=hash
+PASS registry/SLH-DSA-256s-shor-flag-agrees — class=hash
+PASS registry/SLH-DSA-256f-shor-flag-agrees — class=hash
+PASS registry/discrete-log-systems-vulnerable
+PASS registry/hash-lattice-systems-safe
+PASS registry/mldsa-kind-per-signer
+PASS registry/frost-kind-threshold
+PASS registry/wrong-label-caught — Ed25519 relabelled as hash-based is caught by the derivation
+
+RESULT: all 71 KAT self-tests PASSED

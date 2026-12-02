@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PFTL Oracle Quantum-Exposure Migration Evidence Pack</title>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2em auto; padding: 0 1em; line-height: 1.5; }
+table { border-collapse: collapse; margin: 1em 0; }
+td, th { border: 1px solid #999; padding: 0.35em 0.7em; text-align: left; }
+code { background: #f0f0f0; padding: 0 0.25em; }
+</style>
+</head>
+<body>
+<h1>PFTL Oracle Quantum-Exposure Migration Evidence Pack</h1>
+<p>Audit of the quantum exposure of oracle price-feed designs
+(Chainlink OCR, Pyth, API3, XRPL Price Oracle, Chronicle Scribe,
+RedStone). Confirmed signing algorithms for Chainlink, Pyth, XRPL
+Price Oracle, and Chronicle are elliptic-curve based. API3 and
+RedStone signing algorithms were not established from the
+documentation reviewed. Evaluation of migration to ML-DSA and
+SLH-DSA with threshold-signature and delay defences, with a
+migration roadmap and runnable benchmarks. Sources and limitations
+are documented in <code>CITATIONS.md</code>; several incident
+accounts rely on secondary reporting. Every claim is
+indexed in <code>reports/claim-index.md</code>.</p>
+
+<h2>Headline findings</h2>
+<ul>
+<li>Confirmed signing algorithms for Chainlink, Pyth, XRPL Price
+Oracle, and Chronicle are elliptic-curve based and Shor-vulnerable:
+Chainlink OCR (Ed25519 off-chain, ECDSA secp256k1 on-chain), Pyth
+Pro (ECDSA secp256k1, 3-of-5 routers), XRPL Price Oracle (OracleSet
+signed with the Owner's secp256k1 or Ed25519 key). API3 and RedStone
+signing algorithms were not established from the documentation
+reviewed.</li>
+<li>ML-DSA-87 signatures are 4,627 bytes vs 64–65 bytes classical;
+SLH-DSA-256f is 49,856 bytes. At the DON-31 quorum (11), a
+per-signer ML-DSA-87 report is 50,993 bytes (815,888 gas of
+calldata) vs 811 bytes (12,976 gas) for ECDSA.</li>
+<li>Threshold schemes collapse the report: FROST is one 64-byte
+signature however many signers (160-byte report at any quorum),
+and threshold ML-DSA-87 is one 4,627-byte signature (4,723-byte
+report) — but threshold ML-DSA is research stage with no NIST
+standard.</li>
+<li>The failures that actually drained funds were not signature
+breaks: Synthetix averaged a 1,000x outlier, Mango/Venus/bZx
+trusted thin-venue prices, Compound trusted one venue, LUNA's
+feed froze at its circuit breaker.</li>
+<li>The median absorbs a 10x outlier in the toy feed; a forged
+observation is dropped while the quorum still accepts the feed;
+below-quorum and stale feeds are rejected; a timelocked update
+applied early is rejected.</li>
+</ul>
+
+<h2>Report sizes at the DON-31 quorum (11, bytes, from published parameters)</h2>
+<table>
+<tr><th>Scheme</th><th>Report size</th><th>Kind</th><th>Shor-vulnerable</th></tr>
+<tr><td>ECDSA-secp256k1</td><td>811</td><td>per-signer</td><td>yes</td></tr>
+<tr><td>Ed25519</td><td>800</td><td>per-signer</td><td>yes</td></tr>
+<tr><td>FROST-Ed25519</td><td>160</td><td>threshold</td><td>yes</td></tr>
+<tr><td>Threshold-ML-DSA-87</td><td>4,723</td><td>threshold</td><td>no</td></tr>
+<tr><td>ML-DSA-44</td><td>26,716</td><td>per-signer</td><td>no</td></tr>
+<tr><td>ML-DSA-65</td><td>36,495</td><td>per-signer</td><td>no</td></tr>
+<tr><td>ML-DSA-87</td><td>50,993</td><td>per-signer</td><td>no</td></tr>
+<tr><td>SLH-DSA-128s</td><td>86,512</td><td>per-signer</td><td>no</td></tr>
+<tr><td>SLH-DSA-256f</td><td>548,512</td><td>per-signer</td><td>no</td></tr>
+</table>
+
+<h2>Toy-model timings (this machine only, NOT production performance)</h2>
+<ul>
+<li>The fastest operation is schnorr_verify (a single toy Schnorr verification over the small safe-prime group, under 0.02 ms).</li>
+<li>The slowest operation is feed_aggregate_31 (signing and verifying 31 feed observations and taking the median, median 0.4284 ms).</li>
+<li>All tamper tests fail verification, as they must: tampered message, wrong-key signature, tampered signature component, forged observation dropped, below-quorum and stale feeds rejected.</li>
+</ul>
+
+<h2>Verification</h2>
+<ul>
+<li>All 567 checks PASSED in the benchmark run (<code>outputs/benchmark.log</code>).</li>
+<li>All 71 KAT self-tests PASSED (<code>outputs/kat_selftest.log</code>).</li>
+<li>All 8 mutations DETECTED (<code>scripts/mutation_tests.py</code>).</li>
+<li>2 UNTESTABLE claims in the index: C32 ("timelocked price updates" as a named standard mechanism was not identified in the documentation reviewed; coverage was incomplete, including UMA's official documentation) and C33 (production ML-DSA/SLH-DSA verification cost on PFTL not measured here).</li>
+<li>Reproduce with <code>bash scripts/run_all.sh</code> and
+<code>bash scripts/clean_reproduce.sh</code>; verify digests with
+<code>sh scripts/verify_digests.sh</code>.</li>
+</ul>
+</body>
+</html>

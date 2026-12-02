@@ -1,0 +1,167 @@
+Oracle signature and report sizes (bytes; from published parameters)
+=====================================================================
+
+Signature sizes are the published figures (FIPS 204 Table 2,
+FIPS 205 Table 2, RFC 8032, RFC 9591, Wormhole VAA). Report size
+= 96-byte header + one signature per signer in the quorum
+(per-signer schemes) or one signature total (threshold /
+aggregated schemes). Public keys are assumed registered in the
+on-chain configuration and are NOT in the per-report bytes;
+the with-keys column adds them: quorum x pk_bytes for
+per-signer schemes, or one pk_bytes for threshold /
+aggregated schemes.
+
+scheme                            pk      sk     sig  kind
+----------------------------------------------------------
+ECDSA-secp256k1                   33      32      65  per-signer
+ECDSA-P-256                       33      32      64  per-signer
+Ed25519                           32      32      64  per-signer
+Schnorr-secp256k1                 32      32      64  per-signer
+FROST-Ed25519                     32      32      64  threshold
+Threshold-ECDSA-secp256k1         33      32      64  threshold
+Schnorr-aggregated                32      32      64  threshold
+Threshold-ML-DSA-87            2,592   4,896   4,627  threshold
+ML-DSA-44                      1,312   2,560   2,420  per-signer
+ML-DSA-65                      1,952   4,032   3,309  per-signer
+ML-DSA-87                      2,592   4,896   4,627  per-signer
+SLH-DSA-128s                      32      64   7,856  per-signer
+SLH-DSA-128f                      32      64  17,088  per-signer
+SLH-DSA-192s                      48      96  16,224  per-signer
+SLH-DSA-192f                      48      96  35,664  per-signer
+SLH-DSA-256s                      64     128  29,792  per-signer
+SLH-DSA-256f                      64     128  49,856  per-signer
+
+Report sizes by network (quorum in brackets):
+  DON-7 (quorum 3):
+    ECDSA-secp256k1                    291 bytes (390 with keys)
+    ECDSA-P-256                        288 bytes (387 with keys)
+    Ed25519                            288 bytes (384 with keys)
+    Schnorr-secp256k1                  288 bytes (384 with keys)
+    FROST-Ed25519                      160 bytes (192 with keys)
+    Threshold-ECDSA-secp256k1          160 bytes (193 with keys)
+    Schnorr-aggregated                 160 bytes (192 with keys)
+    Threshold-ML-DSA-87              4,723 bytes (7,315 with keys)
+    ML-DSA-44                        7,356 bytes (11,292 with keys)
+    ML-DSA-65                       10,023 bytes (15,879 with keys)
+    ML-DSA-87                       13,977 bytes (21,753 with keys)
+    SLH-DSA-128s                    23,664 bytes (23,760 with keys)
+    SLH-DSA-128f                    51,360 bytes (51,456 with keys)
+    SLH-DSA-192s                    48,768 bytes (48,912 with keys)
+    SLH-DSA-192f                   107,088 bytes (107,232 with keys)
+    SLH-DSA-256s                    89,472 bytes (89,664 with keys)
+    SLH-DSA-256f                   149,664 bytes (149,856 with keys)
+  DON-19 (quorum 7):
+    ECDSA-secp256k1                    551 bytes (782 with keys)
+    ECDSA-P-256                        544 bytes (775 with keys)
+    Ed25519                            544 bytes (768 with keys)
+    Schnorr-secp256k1                  544 bytes (768 with keys)
+    FROST-Ed25519                      160 bytes (192 with keys)
+    Threshold-ECDSA-secp256k1          160 bytes (193 with keys)
+    Schnorr-aggregated                 160 bytes (192 with keys)
+    Threshold-ML-DSA-87              4,723 bytes (7,315 with keys)
+    ML-DSA-44                       17,036 bytes (26,220 with keys)
+    ML-DSA-65                       23,259 bytes (36,923 with keys)
+    ML-DSA-87                       32,485 bytes (50,629 with keys)
+    SLH-DSA-128s                    55,088 bytes (55,312 with keys)
+    SLH-DSA-128f                   119,712 bytes (119,936 with keys)
+    SLH-DSA-192s                   113,664 bytes (114,000 with keys)
+    SLH-DSA-192f                   249,744 bytes (250,080 with keys)
+    SLH-DSA-256s                   208,640 bytes (209,088 with keys)
+    SLH-DSA-256f                   349,088 bytes (349,536 with keys)
+  DON-31 (quorum 11):
+    ECDSA-secp256k1                    811 bytes (1,174 with keys)
+    ECDSA-P-256                        800 bytes (1,163 with keys)
+    Ed25519                            800 bytes (1,152 with keys)
+    Schnorr-secp256k1                  800 bytes (1,152 with keys)
+    FROST-Ed25519                      160 bytes (192 with keys)
+    Threshold-ECDSA-secp256k1          160 bytes (193 with keys)
+    Schnorr-aggregated                 160 bytes (192 with keys)
+    Threshold-ML-DSA-87              4,723 bytes (7,315 with keys)
+    ML-DSA-44                       26,716 bytes (41,148 with keys)
+    ML-DSA-65                       36,495 bytes (57,967 with keys)
+    ML-DSA-87                       50,993 bytes (79,505 with keys)
+    SLH-DSA-128s                    86,512 bytes (86,864 with keys)
+    SLH-DSA-128f                   188,064 bytes (188,416 with keys)
+    SLH-DSA-192s                   178,560 bytes (179,088 with keys)
+    SLH-DSA-192f                   392,400 bytes (392,928 with keys)
+    SLH-DSA-256s                   327,808 bytes (328,512 with keys)
+    SLH-DSA-256f                   548,512 bytes (549,216 with keys)
+  Pyth-5 (quorum 3):
+    ECDSA-secp256k1                    291 bytes (390 with keys)
+    ECDSA-P-256                        288 bytes (387 with keys)
+    Ed25519                            288 bytes (384 with keys)
+    Schnorr-secp256k1                  288 bytes (384 with keys)
+    FROST-Ed25519                      160 bytes (192 with keys)
+    Threshold-ECDSA-secp256k1          160 bytes (193 with keys)
+    Schnorr-aggregated                 160 bytes (192 with keys)
+    Threshold-ML-DSA-87              4,723 bytes (7,315 with keys)
+    ML-DSA-44                        7,356 bytes (11,292 with keys)
+    ML-DSA-65                       10,023 bytes (15,879 with keys)
+    ML-DSA-87                       13,977 bytes (21,753 with keys)
+    SLH-DSA-128s                    23,664 bytes (23,760 with keys)
+    SLH-DSA-128f                    51,360 bytes (51,456 with keys)
+    SLH-DSA-192s                    48,768 bytes (48,912 with keys)
+    SLH-DSA-192f                   107,088 bytes (107,232 with keys)
+    SLH-DSA-256s                    89,472 bytes (89,664 with keys)
+    SLH-DSA-256f                   149,664 bytes (149,856 with keys)
+  Wormhole-19 (quorum 13):
+    ECDSA-secp256k1                    941 bytes (1,370 with keys)
+    ECDSA-P-256                        928 bytes (1,357 with keys)
+    Ed25519                            928 bytes (1,344 with keys)
+    Schnorr-secp256k1                  928 bytes (1,344 with keys)
+    FROST-Ed25519                      160 bytes (192 with keys)
+    Threshold-ECDSA-secp256k1          160 bytes (193 with keys)
+    Schnorr-aggregated                 160 bytes (192 with keys)
+    Threshold-ML-DSA-87              4,723 bytes (7,315 with keys)
+    ML-DSA-44                       31,556 bytes (48,612 with keys)
+    ML-DSA-65                       43,113 bytes (68,489 with keys)
+    ML-DSA-87                       60,247 bytes (93,943 with keys)
+    SLH-DSA-128s                   102,224 bytes (102,640 with keys)
+    SLH-DSA-128f                   222,240 bytes (222,656 with keys)
+    SLH-DSA-192s                   211,008 bytes (211,632 with keys)
+    SLH-DSA-192f                   463,728 bytes (464,352 with keys)
+    SLH-DSA-256s                   387,392 bytes (388,224 with keys)
+    SLH-DSA-256f                   648,224 bytes (649,056 with keys)
+  XRPL-single (quorum 1):
+    ECDSA-secp256k1                    161 bytes (194 with keys)
+    ECDSA-P-256                        160 bytes (193 with keys)
+    Ed25519                            160 bytes (192 with keys)
+    Schnorr-secp256k1                  160 bytes (192 with keys)
+    FROST-Ed25519                      160 bytes (192 with keys)
+    Threshold-ECDSA-secp256k1          160 bytes (193 with keys)
+    Schnorr-aggregated                 160 bytes (192 with keys)
+    Threshold-ML-DSA-87              4,723 bytes (7,315 with keys)
+    ML-DSA-44                        2,516 bytes (3,828 with keys)
+    ML-DSA-65                        3,405 bytes (5,357 with keys)
+    ML-DSA-87                        4,723 bytes (7,315 with keys)
+    SLH-DSA-128s                     7,952 bytes (7,984 with keys)
+    SLH-DSA-128f                    17,184 bytes (17,216 with keys)
+    SLH-DSA-192s                    16,320 bytes (16,368 with keys)
+    SLH-DSA-192f                    35,760 bytes (35,808 with keys)
+    SLH-DSA-256s                    29,888 bytes (29,952 with keys)
+    SLH-DSA-256f                    49,952 bytes (50,016 with keys)
+
+Scaling from quorum 3 to quorum 11 (total report):
+  ECDSA-secp256k1             x2.7869
+  ECDSA-P-256                 x2.7778
+  Ed25519                     x2.7778
+  Schnorr-secp256k1           x2.7778
+  FROST-Ed25519               x1.0000
+  Threshold-ECDSA-secp256k1   x1.0000
+  Schnorr-aggregated          x1.0000
+  Threshold-ML-DSA-87         x1.0000
+  ML-DSA-44                   x3.6319
+  ML-DSA-65                   x3.6411
+  ML-DSA-87                   x3.6484
+  SLH-DSA-128s                x3.6558
+  SLH-DSA-128f                x3.6617
+  SLH-DSA-192s                x3.6614
+  SLH-DSA-192f                x3.6643
+  SLH-DSA-256s                x3.6638
+  SLH-DSA-256f                x3.6650
+  signature payload alone grows x3.6667 (11/3) for per-signer schemes; the 96-byte header dilutes the total-report growth.
+
+Scaling bases:
+  per-signer: model-derived: signature payload grows linearly with the quorum (q2/q1); the fixed 96-byte header dilutes the total-report growth, computed per scheme
+  threshold: model-derived: one signature however many signers, so the report size is constant in the quorum (1x)
+

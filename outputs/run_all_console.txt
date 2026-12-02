@@ -1,0 +1,768 @@
+=== oracle quantum-exposure benchmarking and migration pack ===
+pack: . (relative path; absolute paths are never printed)
+python: Python 3.12.3
+
+--- 1. self-tests (unedited log -> outputs/kat_selftest.log) ---
+self-test exit code: 0
+=== oracle toy-model self-tests ===
+
+PASS schnorr/valid-signature-verifies
+PASS schnorr/tampered-message-fails
+PASS schnorr/wrong-key-signature-fails
+PASS schnorr/tampered-signature-fails
+PASS schnorr/signature-deterministic
+PASS schnorr/group-order-1013 — p=2027 q=1013
+PASS schnorr/second-keypair-verifies
+PASS schnorr/cross-key-verification-fails — node 1's signature must not verify under node 2's key
+PASS feed/honest-accepted
+PASS feed/honest-median-close-to-true — median=97373.25 true=97412.5
+PASS feed/outlier-absorbed-by-median — a 10x outlier price must not move the median
+PASS feed/forged-observation-dropped
+PASS feed/forged-feed-still-accepted-on-quorum
+PASS feed/price-only-tamper-dropped — changing only the price field must fail the reconstructed-message verification
+PASS feed/timestamp-only-tamper-dropped — changing only the timestamp field must fail the reconstructed-message verification
+PASS feed/duplicate-signer-rejected — five copies of one key must not reach a quorum of 5
+PASS feed/duplicate-signer-counted-once
+PASS feed/fallback-uses-distinct-keys — fallback keys must differ from the primary keys
+PASS feed/below-quorum-rejected
+PASS feed/stale-rejected
+PASS feed/fallback-accepted-when-fresh
+PASS feed/fallback-median-close-to-true
+PASS timelock/early-apply-rejected
+PASS timelock/on-time-apply-accepted
+PASS timelock/early-blocked
+PASS timelock/apply-boundary-exact
+PASS timelock/apply-one-second-early
+PASS toy-dlp/recovered-equals-secret — recovered=415 secret=415
+PASS toy-dlp/beyond-bound-not-found
+PASS toy-dlp/secret-within-group-order
+PASS formula/mldsa-44-sig-2420
+PASS formula/mldsa-65-sig-3309
+PASS formula/mldsa-87-sig-4627
+PASS formula/slhdsa-128s-sig-7856
+PASS formula/slhdsa-256f-sig-49856
+PASS formula/ed25519-sig-64
+PASS formula/ecdsa-secp256k1-sig-65
+PASS formula/frost-sig-64-equals-ed25519
+PASS formula/report-ecdsa-quorum3
+PASS formula/report-ecdsa-quorum11
+PASS formula/report-mldsa87-quorum11
+PASS formula/report-frost-constant-in-quorum
+PASS formula/report-threshold-mldsa-constant-in-quorum
+PASS formula/report-slhdsa256f-quorum11
+PASS formula/quorum-7-3
+PASS formula/quorum-31-11
+PASS formula/scaling-payload-11-over-3
+PASS formula/scaling-threshold-1x
+PASS formula/scaling-ecdsa-total-report
+PASS registry/ECDSA-secp256k1-shor-flag-agrees — class=discrete-log
+PASS registry/ECDSA-P-256-shor-flag-agrees — class=discrete-log
+PASS registry/Ed25519-shor-flag-agrees — class=discrete-log
+PASS registry/Schnorr-secp256k1-shor-flag-agrees — class=discrete-log
+PASS registry/FROST-Ed25519-shor-flag-agrees — class=discrete-log
+PASS registry/Threshold-ECDSA-secp256k1-shor-flag-agrees — class=discrete-log
+PASS registry/Schnorr-aggregated-shor-flag-agrees — class=discrete-log
+PASS registry/Threshold-ML-DSA-87-shor-flag-agrees — class=lattice
+PASS registry/ML-DSA-44-shor-flag-agrees — class=lattice
+PASS registry/ML-DSA-65-shor-flag-agrees — class=lattice
+PASS registry/ML-DSA-87-shor-flag-agrees — class=lattice
+PASS registry/SLH-DSA-128s-shor-flag-agrees — class=hash
+PASS registry/SLH-DSA-128f-shor-flag-agrees — class=hash
+PASS registry/SLH-DSA-192s-shor-flag-agrees — class=hash
+PASS registry/SLH-DSA-192f-shor-flag-agrees — class=hash
+PASS registry/SLH-DSA-256s-shor-flag-agrees — class=hash
+PASS registry/SLH-DSA-256f-shor-flag-agrees — class=hash
+PASS registry/discrete-log-systems-vulnerable
+PASS registry/hash-lattice-systems-safe
+PASS registry/mldsa-kind-per-signer
+PASS registry/frost-kind-threshold
+PASS registry/wrong-label-caught — Ed25519 relabelled as hash-based is caught by the derivation
+
+RESULT: all 71 KAT self-tests PASSED
+
+--- 2. run the benchmarks (unedited log -> outputs/benchmark.log) ---
+runner exit code: 0
+=== oracle quantum-exposure benchmark ===
+python: 3.12.3
+
+--- 1. compute signature/report-size tables from published parameters ---
+wrote results.json, sizes_table.txt
+
+--- 2. run toy-model demos (deterministic outcomes) ---
+toy schnorr: verify=True tampered_msg=False wrong_key=False tampered_sig=False
+feed honest: accepted=True median=97373.25 (true 97412.5)
+feed forged: bad_sig=1 accepted=True
+feed price-only tamper: bad_sig=1 accepted=True
+feed timestamp-only tamper: bad_sig=1 accepted=True
+feed duplicate signer: distinct=1 accepted=False
+feed below-quorum: accepted=False
+feed stale: accepted=False stale=7
+feed fallback: accepted=True
+timelock: early_rejected=True on_time=True
+toy DLP: recovered=415 secret=415 equals=True
+
+--- 3. measure toy-model timings (wall clock, snapshot only) ---
+schnorr_sign: median 0.005 ms (reps 200)
+schnorr_verify: median 0.003 ms (reps 200)
+feed_aggregate_7: median 0.108 ms (reps 5)
+feed_aggregate_31: median 0.428 ms (reps 5)
+dlp_bruteforce_1013: median 0.032 ms (reps 3)
+wrote timings.json, provenance.json
+
+--- parameter-table checks ---
+  PASS tables/ml-dsa-44-sizes — pk 1312 sk 2560 sig 2420
+  PASS tables/ml-dsa-65-sizes — pk 1952 sk 4032 sig 3309
+  PASS tables/ml-dsa-87-sizes — pk 2592 sk 4896 sig 4627
+  PASS tables/slh-dsa-128s-sizes — pk 32 sig 7856
+  PASS tables/slh-dsa-128f-sizes — pk 32 sig 17088
+  PASS tables/slh-dsa-192s-sizes — pk 48 sig 16224
+  PASS tables/slh-dsa-192f-sizes — pk 48 sig 35664
+  PASS tables/slh-dsa-256s-sizes — pk 64 sig 29792
+  PASS tables/slh-dsa-256f-sizes — pk 64 sig 49856
+  PASS tables/slh-dsa-128s-sk-derived — sk 64
+  PASS tables/slh-dsa-128f-sk-derived — sk 64
+  PASS tables/slh-dsa-192s-sk-derived — sk 96
+  PASS tables/slh-dsa-192f-sk-derived — sk 96
+  PASS tables/slh-dsa-256s-sk-derived — sk 128
+  PASS tables/slh-dsa-256f-sk-derived — sk 128
+  PASS tables/ed25519-64 — RFC 8032 section 7
+  PASS tables/ecdsa-secp256k1-65 — r||s (64) + v (1); Wormhole VAA [65]byte
+  PASS tables/ecdsa-p256-64 — raw r||s (32+32)
+  PASS tables/schnorr-64
+  PASS tables/frost-64 — RFC 9591: (R, z), 32+32
+  PASS tables/threshold-ecdsa-64
+  PASS tables/threshold-mldsa-4627 — verifies as ordinary ML-DSA-87
+  PASS tables/report-ecdsa-quorum11 — formula 811
+  PASS tables/report-mldsa87-quorum11 — formula 50993
+  PASS tables/report-slhdsa256f-quorum11 — formula 548512
+  PASS tables/report-frost-quorum11-constant — formula 160 (one signature, quorum-independent)
+  PASS tables/report-threshold-mldsa-quorum11-constant — formula 4723
+  PASS tables/report-ecdsa-quorum11-with-keys — formula 1174
+  PASS tables/quorum-7-3
+  PASS tables/quorum-19-7
+  PASS tables/quorum-31-11
+  PASS tables/quorum-pyth-3-of-5
+  PASS tables/quorum-wormhole-13-of-19
+  PASS tables/quorum-xrpl-single
+  PASS tables/schemes-count-17
+  PASS tables/designs-count-6
+  PASS tables/networks-count-6
+  PASS tables/registry-flag-ECDSA-secp256k1 — class=discrete-log
+  PASS tables/registry-flag-ECDSA-P-256 — class=discrete-log
+  PASS tables/registry-flag-Ed25519 — class=discrete-log
+  PASS tables/registry-flag-Schnorr-secp256k1 — class=discrete-log
+  PASS tables/registry-flag-FROST-Ed25519 — class=discrete-log
+  PASS tables/registry-flag-Threshold-ECDSA-secp256k1 — class=discrete-log
+  PASS tables/registry-flag-Schnorr-aggregated — class=discrete-log
+  PASS tables/registry-flag-Threshold-ML-DSA-87 — class=lattice
+  PASS tables/registry-flag-ML-DSA-44 — class=lattice
+  PASS tables/registry-flag-ML-DSA-65 — class=lattice
+  PASS tables/registry-flag-ML-DSA-87 — class=lattice
+  PASS tables/registry-flag-SLH-DSA-128s — class=hash
+  PASS tables/registry-flag-SLH-DSA-128f — class=hash
+  PASS tables/registry-flag-SLH-DSA-192s — class=hash
+  PASS tables/registry-flag-SLH-DSA-192f — class=hash
+  PASS tables/registry-flag-SLH-DSA-256s — class=hash
+  PASS tables/registry-flag-SLH-DSA-256f — class=hash
+  PASS tables/timing-label-source
+
+--- cross-checks against results.json ---
+  PASS xcheck/sig-ECDSA-secp256k1 — recorded {'pk_bytes': 33, 'sk_bytes': 32, 'sig_bytes': 65, 'kind': 'per-signer', 'shor_vulnerable': True} vs recomputed {'pk_bytes': 33, 'sk_bytes': 32, 'sig_bytes': 65, 'kind': 'per-signer', 'shor_vulnerable': True}
+  PASS xcheck/sig-ECDSA-P-256 — recorded {'pk_bytes': 33, 'sk_bytes': 32, 'sig_bytes': 64, 'kind': 'per-signer', 'shor_vulnerable': True} vs recomputed {'pk_bytes': 33, 'sk_bytes': 32, 'sig_bytes': 64, 'kind': 'per-signer', 'shor_vulnerable': True}
+  PASS xcheck/sig-Ed25519 — recorded {'pk_bytes': 32, 'sk_bytes': 32, 'sig_bytes': 64, 'kind': 'per-signer', 'shor_vulnerable': True} vs recomputed {'pk_bytes': 32, 'sk_bytes': 32, 'sig_bytes': 64, 'kind': 'per-signer', 'shor_vulnerable': True}
+  PASS xcheck/sig-Schnorr-secp256k1 — recorded {'pk_bytes': 32, 'sk_bytes': 32, 'sig_bytes': 64, 'kind': 'per-signer', 'shor_vulnerable': True} vs recomputed {'pk_bytes': 32, 'sk_bytes': 32, 'sig_bytes': 64, 'kind': 'per-signer', 'shor_vulnerable': True}
+  PASS xcheck/sig-FROST-Ed25519 — recorded {'pk_bytes': 32, 'sk_bytes': 32, 'sig_bytes': 64, 'kind': 'threshold', 'shor_vulnerable': True} vs recomputed {'pk_bytes': 32, 'sk_bytes': 32, 'sig_bytes': 64, 'kind': 'threshold', 'shor_vulnerable': True}
+  PASS xcheck/sig-Threshold-ECDSA-secp256k1 — recorded {'pk_bytes': 33, 'sk_bytes': 32, 'sig_bytes': 64, 'kind': 'threshold', 'shor_vulnerable': True} vs recomputed {'pk_bytes': 33, 'sk_bytes': 32, 'sig_bytes': 64, 'kind': 'threshold', 'shor_vulnerable': True}
+  PASS xcheck/sig-Schnorr-aggregated — recorded {'pk_bytes': 32, 'sk_bytes': 32, 'sig_bytes': 64, 'kind': 'threshold', 'shor_vulnerable': True} vs recomputed {'pk_bytes': 32, 'sk_bytes': 32, 'sig_bytes': 64, 'kind': 'threshold', 'shor_vulnerable': True}
+  PASS xcheck/sig-Threshold-ML-DSA-87 — recorded {'pk_bytes': 2592, 'sk_bytes': 4896, 'sig_bytes': 4627, 'kind': 'threshold', 'shor_vulnerable': False} vs recomputed {'pk_bytes': 2592, 'sk_bytes': 4896, 'sig_bytes': 4627, 'kind': 'threshold', 'shor_vulnerable': False}
+  PASS xcheck/sig-ML-DSA-44 — recorded {'pk_bytes': 1312, 'sk_bytes': 2560, 'sig_bytes': 2420, 'kind': 'per-signer', 'shor_vulnerable': False} vs recomputed {'pk_bytes': 1312, 'sk_bytes': 2560, 'sig_bytes': 2420, 'kind': 'per-signer', 'shor_vulnerable': False}
+  PASS xcheck/sig-ML-DSA-65 — recorded {'pk_bytes': 1952, 'sk_bytes': 4032, 'sig_bytes': 3309, 'kind': 'per-signer', 'shor_vulnerable': False} vs recomputed {'pk_bytes': 1952, 'sk_bytes': 4032, 'sig_bytes': 3309, 'kind': 'per-signer', 'shor_vulnerable': False}
+  PASS xcheck/sig-ML-DSA-87 — recorded {'pk_bytes': 2592, 'sk_bytes': 4896, 'sig_bytes': 4627, 'kind': 'per-signer', 'shor_vulnerable': False} vs recomputed {'pk_bytes': 2592, 'sk_bytes': 4896, 'sig_bytes': 4627, 'kind': 'per-signer', 'shor_vulnerable': False}
+  PASS xcheck/sig-SLH-DSA-128s — recorded {'pk_bytes': 32, 'sk_bytes': 64, 'sig_bytes': 7856, 'kind': 'per-signer', 'shor_vulnerable': False} vs recomputed {'pk_bytes': 32, 'sk_bytes': 64, 'sig_bytes': 7856, 'kind': 'per-signer', 'shor_vulnerable': False}
+  PASS xcheck/sig-SLH-DSA-128f — recorded {'pk_bytes': 32, 'sk_bytes': 64, 'sig_bytes': 17088, 'kind': 'per-signer', 'shor_vulnerable': False} vs recomputed {'pk_bytes': 32, 'sk_bytes': 64, 'sig_bytes': 17088, 'kind': 'per-signer', 'shor_vulnerable': False}
+  PASS xcheck/sig-SLH-DSA-192s — recorded {'pk_bytes': 48, 'sk_bytes': 96, 'sig_bytes': 16224, 'kind': 'per-signer', 'shor_vulnerable': False} vs recomputed {'pk_bytes': 48, 'sk_bytes': 96, 'sig_bytes': 16224, 'kind': 'per-signer', 'shor_vulnerable': False}
+  PASS xcheck/sig-SLH-DSA-192f — recorded {'pk_bytes': 48, 'sk_bytes': 96, 'sig_bytes': 35664, 'kind': 'per-signer', 'shor_vulnerable': False} vs recomputed {'pk_bytes': 48, 'sk_bytes': 96, 'sig_bytes': 35664, 'kind': 'per-signer', 'shor_vulnerable': False}
+  PASS xcheck/sig-SLH-DSA-256s — recorded {'pk_bytes': 64, 'sk_bytes': 128, 'sig_bytes': 29792, 'kind': 'per-signer', 'shor_vulnerable': False} vs recomputed {'pk_bytes': 64, 'sk_bytes': 128, 'sig_bytes': 29792, 'kind': 'per-signer', 'shor_vulnerable': False}
+  PASS xcheck/sig-SLH-DSA-256f — recorded {'pk_bytes': 64, 'sk_bytes': 128, 'sig_bytes': 49856, 'kind': 'per-signer', 'shor_vulnerable': False} vs recomputed {'pk_bytes': 64, 'sk_bytes': 128, 'sig_bytes': 49856, 'kind': 'per-signer', 'shor_vulnerable': False}
+  PASS xcheck/report-DON-7-ECDSA-secp256k1 — recorded 291 vs recomputed 291
+  PASS xcheck/report-DON-7-ECDSA-P-256 — recorded 288 vs recomputed 288
+  PASS xcheck/report-DON-7-Ed25519 — recorded 288 vs recomputed 288
+  PASS xcheck/report-DON-7-Schnorr-secp256k1 — recorded 288 vs recomputed 288
+  PASS xcheck/report-DON-7-FROST-Ed25519 — recorded 160 vs recomputed 160
+  PASS xcheck/report-DON-7-Threshold-ECDSA-secp256k1 — recorded 160 vs recomputed 160
+  PASS xcheck/report-DON-7-Schnorr-aggregated — recorded 160 vs recomputed 160
+  PASS xcheck/report-DON-7-Threshold-ML-DSA-87 — recorded 4723 vs recomputed 4723
+  PASS xcheck/report-DON-7-ML-DSA-44 — recorded 7356 vs recomputed 7356
+  PASS xcheck/report-DON-7-ML-DSA-65 — recorded 10023 vs recomputed 10023
+  PASS xcheck/report-DON-7-ML-DSA-87 — recorded 13977 vs recomputed 13977
+  PASS xcheck/report-DON-7-SLH-DSA-128s — recorded 23664 vs recomputed 23664
+  PASS xcheck/report-DON-7-SLH-DSA-128f — recorded 51360 vs recomputed 51360
+  PASS xcheck/report-DON-7-SLH-DSA-192s — recorded 48768 vs recomputed 48768
+  PASS xcheck/report-DON-7-SLH-DSA-192f — recorded 107088 vs recomputed 107088
+  PASS xcheck/report-DON-7-SLH-DSA-256s — recorded 89472 vs recomputed 89472
+  PASS xcheck/report-DON-7-SLH-DSA-256f — recorded 149664 vs recomputed 149664
+  PASS xcheck/report-DON-19-ECDSA-secp256k1 — recorded 551 vs recomputed 551
+  PASS xcheck/report-DON-19-ECDSA-P-256 — recorded 544 vs recomputed 544
+  PASS xcheck/report-DON-19-Ed25519 — recorded 544 vs recomputed 544
+  PASS xcheck/report-DON-19-Schnorr-secp256k1 — recorded 544 vs recomputed 544
+  PASS xcheck/report-DON-19-FROST-Ed25519 — recorded 160 vs recomputed 160
+  PASS xcheck/report-DON-19-Threshold-ECDSA-secp256k1 — recorded 160 vs recomputed 160
+  PASS xcheck/report-DON-19-Schnorr-aggregated — recorded 160 vs recomputed 160
+  PASS xcheck/report-DON-19-Threshold-ML-DSA-87 — recorded 4723 vs recomputed 4723
+  PASS xcheck/report-DON-19-ML-DSA-44 — recorded 17036 vs recomputed 17036
+  PASS xcheck/report-DON-19-ML-DSA-65 — recorded 23259 vs recomputed 23259
+  PASS xcheck/report-DON-19-ML-DSA-87 — recorded 32485 vs recomputed 32485
+  PASS xcheck/report-DON-19-SLH-DSA-128s — recorded 55088 vs recomputed 55088
+  PASS xcheck/report-DON-19-SLH-DSA-128f — recorded 119712 vs recomputed 119712
+  PASS xcheck/report-DON-19-SLH-DSA-192s — recorded 113664 vs recomputed 113664
+  PASS xcheck/report-DON-19-SLH-DSA-192f — recorded 249744 vs recomputed 249744
+  PASS xcheck/report-DON-19-SLH-DSA-256s — recorded 208640 vs recomputed 208640
+  PASS xcheck/report-DON-19-SLH-DSA-256f — recorded 349088 vs recomputed 349088
+  PASS xcheck/report-DON-31-ECDSA-secp256k1 — recorded 811 vs recomputed 811
+  PASS xcheck/report-DON-31-ECDSA-P-256 — recorded 800 vs recomputed 800
+  PASS xcheck/report-DON-31-Ed25519 — recorded 800 vs recomputed 800
+  PASS xcheck/report-DON-31-Schnorr-secp256k1 — recorded 800 vs recomputed 800
+  PASS xcheck/report-DON-31-FROST-Ed25519 — recorded 160 vs recomputed 160
+  PASS xcheck/report-DON-31-Threshold-ECDSA-secp256k1 — recorded 160 vs recomputed 160
+  PASS xcheck/report-DON-31-Schnorr-aggregated — recorded 160 vs recomputed 160
+  PASS xcheck/report-DON-31-Threshold-ML-DSA-87 — recorded 4723 vs recomputed 4723
+  PASS xcheck/report-DON-31-ML-DSA-44 — recorded 26716 vs recomputed 26716
+  PASS xcheck/report-DON-31-ML-DSA-65 — recorded 36495 vs recomputed 36495
+  PASS xcheck/report-DON-31-ML-DSA-87 — recorded 50993 vs recomputed 50993
+  PASS xcheck/report-DON-31-SLH-DSA-128s — recorded 86512 vs recomputed 86512
+  PASS xcheck/report-DON-31-SLH-DSA-128f — recorded 188064 vs recomputed 188064
+  PASS xcheck/report-DON-31-SLH-DSA-192s — recorded 178560 vs recomputed 178560
+  PASS xcheck/report-DON-31-SLH-DSA-192f — recorded 392400 vs recomputed 392400
+  PASS xcheck/report-DON-31-SLH-DSA-256s — recorded 327808 vs recomputed 327808
+  PASS xcheck/report-DON-31-SLH-DSA-256f — recorded 548512 vs recomputed 548512
+  PASS xcheck/report-Pyth-5-ECDSA-secp256k1 — recorded 291 vs recomputed 291
+  PASS xcheck/report-Pyth-5-ECDSA-P-256 — recorded 288 vs recomputed 288
+  PASS xcheck/report-Pyth-5-Ed25519 — recorded 288 vs recomputed 288
+  PASS xcheck/report-Pyth-5-Schnorr-secp256k1 — recorded 288 vs recomputed 288
+  PASS xcheck/report-Pyth-5-FROST-Ed25519 — recorded 160 vs recomputed 160
+  PASS xcheck/report-Pyth-5-Threshold-ECDSA-secp256k1 — recorded 160 vs recomputed 160
+  PASS xcheck/report-Pyth-5-Schnorr-aggregated — recorded 160 vs recomputed 160
+  PASS xcheck/report-Pyth-5-Threshold-ML-DSA-87 — recorded 4723 vs recomputed 4723
+  PASS xcheck/report-Pyth-5-ML-DSA-44 — recorded 7356 vs recomputed 7356
+  PASS xcheck/report-Pyth-5-ML-DSA-65 — recorded 10023 vs recomputed 10023
+  PASS xcheck/report-Pyth-5-ML-DSA-87 — recorded 13977 vs recomputed 13977
+  PASS xcheck/report-Pyth-5-SLH-DSA-128s — recorded 23664 vs recomputed 23664
+  PASS xcheck/report-Pyth-5-SLH-DSA-128f — recorded 51360 vs recomputed 51360
+  PASS xcheck/report-Pyth-5-SLH-DSA-192s — recorded 48768 vs recomputed 48768
+  PASS xcheck/report-Pyth-5-SLH-DSA-192f — recorded 107088 vs recomputed 107088
+  PASS xcheck/report-Pyth-5-SLH-DSA-256s — recorded 89472 vs recomputed 89472
+  PASS xcheck/report-Pyth-5-SLH-DSA-256f — recorded 149664 vs recomputed 149664
+  PASS xcheck/report-Wormhole-19-ECDSA-secp256k1 — recorded 941 vs recomputed 941
+  PASS xcheck/report-Wormhole-19-ECDSA-P-256 — recorded 928 vs recomputed 928
+  PASS xcheck/report-Wormhole-19-Ed25519 — recorded 928 vs recomputed 928
+  PASS xcheck/report-Wormhole-19-Schnorr-secp256k1 — recorded 928 vs recomputed 928
+  PASS xcheck/report-Wormhole-19-FROST-Ed25519 — recorded 160 vs recomputed 160
+  PASS xcheck/report-Wormhole-19-Threshold-ECDSA-secp256k1 — recorded 160 vs recomputed 160
+  PASS xcheck/report-Wormhole-19-Schnorr-aggregated — recorded 160 vs recomputed 160
+  PASS xcheck/report-Wormhole-19-Threshold-ML-DSA-87 — recorded 4723 vs recomputed 4723
+  PASS xcheck/report-Wormhole-19-ML-DSA-44 — recorded 31556 vs recomputed 31556
+  PASS xcheck/report-Wormhole-19-ML-DSA-65 — recorded 43113 vs recomputed 43113
+  PASS xcheck/report-Wormhole-19-ML-DSA-87 — recorded 60247 vs recomputed 60247
+  PASS xcheck/report-Wormhole-19-SLH-DSA-128s — recorded 102224 vs recomputed 102224
+  PASS xcheck/report-Wormhole-19-SLH-DSA-128f — recorded 222240 vs recomputed 222240
+  PASS xcheck/report-Wormhole-19-SLH-DSA-192s — recorded 211008 vs recomputed 211008
+  PASS xcheck/report-Wormhole-19-SLH-DSA-192f — recorded 463728 vs recomputed 463728
+  PASS xcheck/report-Wormhole-19-SLH-DSA-256s — recorded 387392 vs recomputed 387392
+  PASS xcheck/report-Wormhole-19-SLH-DSA-256f — recorded 648224 vs recomputed 648224
+  PASS xcheck/report-XRPL-single-ECDSA-secp256k1 — recorded 161 vs recomputed 161
+  PASS xcheck/report-XRPL-single-ECDSA-P-256 — recorded 160 vs recomputed 160
+  PASS xcheck/report-XRPL-single-Ed25519 — recorded 160 vs recomputed 160
+  PASS xcheck/report-XRPL-single-Schnorr-secp256k1 — recorded 160 vs recomputed 160
+  PASS xcheck/report-XRPL-single-FROST-Ed25519 — recorded 160 vs recomputed 160
+  PASS xcheck/report-XRPL-single-Threshold-ECDSA-secp256k1 — recorded 160 vs recomputed 160
+  PASS xcheck/report-XRPL-single-Schnorr-aggregated — recorded 160 vs recomputed 160
+  PASS xcheck/report-XRPL-single-Threshold-ML-DSA-87 — recorded 4723 vs recomputed 4723
+  PASS xcheck/report-XRPL-single-ML-DSA-44 — recorded 2516 vs recomputed 2516
+  PASS xcheck/report-XRPL-single-ML-DSA-65 — recorded 3405 vs recomputed 3405
+  PASS xcheck/report-XRPL-single-ML-DSA-87 — recorded 4723 vs recomputed 4723
+  PASS xcheck/report-XRPL-single-SLH-DSA-128s — recorded 7952 vs recomputed 7952
+  PASS xcheck/report-XRPL-single-SLH-DSA-128f — recorded 17184 vs recomputed 17184
+  PASS xcheck/report-XRPL-single-SLH-DSA-192s — recorded 16320 vs recomputed 16320
+  PASS xcheck/report-XRPL-single-SLH-DSA-192f — recorded 35760 vs recomputed 35760
+  PASS xcheck/report-XRPL-single-SLH-DSA-256s — recorded 29888 vs recomputed 29888
+  PASS xcheck/report-XRPL-single-SLH-DSA-256f — recorded 49952 vs recomputed 49952
+  PASS xcheck/scaling-payload-11-over-3 — recorded 3.6666666666666665
+  PASS xcheck/scaling-ECDSA-secp256k1 — recorded 2.7869415807560136 vs 2.7869415807560136
+  PASS xcheck/scaling-ECDSA-P-256 — recorded 2.7777777777777777 vs 2.7777777777777777
+  PASS xcheck/scaling-Ed25519 — recorded 2.7777777777777777 vs 2.7777777777777777
+  PASS xcheck/scaling-Schnorr-secp256k1 — recorded 2.7777777777777777 vs 2.7777777777777777
+  PASS xcheck/scaling-FROST-Ed25519 — recorded 1.0 vs 1.0
+  PASS xcheck/scaling-Threshold-ECDSA-secp256k1 — recorded 1.0 vs 1.0
+  PASS xcheck/scaling-Schnorr-aggregated — recorded 1.0 vs 1.0
+  PASS xcheck/scaling-Threshold-ML-DSA-87 — recorded 1.0 vs 1.0
+  PASS xcheck/scaling-ML-DSA-44 — recorded 3.6318651441000545 vs 3.6318651441000545
+  PASS xcheck/scaling-ML-DSA-65 — recorded 3.641125411553427 vs 3.641125411553427
+  PASS xcheck/scaling-ML-DSA-87 — recorded 3.648350862130643 vs 3.648350862130643
+  PASS xcheck/scaling-SLH-DSA-128s — recorded 3.655848546315078 vs 3.655848546315078
+  PASS xcheck/scaling-SLH-DSA-128f — recorded 3.661682242990654 vs 3.661682242990654
+  PASS xcheck/scaling-SLH-DSA-192s — recorded 3.661417322834646 vs 3.661417322834646
+  PASS xcheck/scaling-SLH-DSA-192f — recorded 3.6642761093679965 vs 3.6642761093679965
+  PASS xcheck/scaling-SLH-DSA-256s — recorded 3.663805436337625 vs 3.663805436337625
+  PASS xcheck/scaling-SLH-DSA-256f — recorded 3.664956168484071 vs 3.664956168484071
+  PASS xcheck/scaling-basis-per-signer — recorded 'model-derived: signature payload grows linearly with the quorum (q2/q1); the fixed 96-byte header dilutes the total-report growth, computed per scheme'
+  PASS xcheck/scaling-basis-threshold — recorded 'model-derived: one signature however many signers, so the report size is constant in the quorum (1x)'
+  PASS xcheck/assumption-shor-ECDSA-secp256k1 — class=discrete-log
+  PASS xcheck/assumption-kind-ECDSA-secp256k1
+  PASS xcheck/assumption-shor-ECDSA-P-256 — class=discrete-log
+  PASS xcheck/assumption-kind-ECDSA-P-256
+  PASS xcheck/assumption-shor-Ed25519 — class=discrete-log
+  PASS xcheck/assumption-kind-Ed25519
+  PASS xcheck/assumption-shor-Schnorr-secp256k1 — class=discrete-log
+  PASS xcheck/assumption-kind-Schnorr-secp256k1
+  PASS xcheck/assumption-shor-FROST-Ed25519 — class=discrete-log
+  PASS xcheck/assumption-kind-FROST-Ed25519
+  PASS xcheck/assumption-shor-Threshold-ECDSA-secp256k1 — class=discrete-log
+  PASS xcheck/assumption-kind-Threshold-ECDSA-secp256k1
+  PASS xcheck/assumption-shor-Schnorr-aggregated — class=discrete-log
+  PASS xcheck/assumption-kind-Schnorr-aggregated
+  PASS xcheck/assumption-shor-Threshold-ML-DSA-87 — class=lattice
+  PASS xcheck/assumption-kind-Threshold-ML-DSA-87
+  PASS xcheck/assumption-shor-ML-DSA-44 — class=lattice
+  PASS xcheck/assumption-kind-ML-DSA-44
+  PASS xcheck/assumption-shor-ML-DSA-65 — class=lattice
+  PASS xcheck/assumption-kind-ML-DSA-65
+  PASS xcheck/assumption-shor-ML-DSA-87 — class=lattice
+  PASS xcheck/assumption-kind-ML-DSA-87
+  PASS xcheck/assumption-shor-SLH-DSA-128s — class=hash
+  PASS xcheck/assumption-kind-SLH-DSA-128s
+  PASS xcheck/assumption-shor-SLH-DSA-128f — class=hash
+  PASS xcheck/assumption-kind-SLH-DSA-128f
+  PASS xcheck/assumption-shor-SLH-DSA-192s — class=hash
+  PASS xcheck/assumption-kind-SLH-DSA-192s
+  PASS xcheck/assumption-shor-SLH-DSA-192f — class=hash
+  PASS xcheck/assumption-kind-SLH-DSA-192f
+  PASS xcheck/assumption-shor-SLH-DSA-256s — class=hash
+  PASS xcheck/assumption-kind-SLH-DSA-256s
+  PASS xcheck/assumption-shor-SLH-DSA-256f — class=hash
+  PASS xcheck/assumption-kind-SLH-DSA-256f
+  PASS xcheck/schnorr-verify
+  PASS xcheck/schnorr-tampered-message
+  PASS xcheck/schnorr-wrong-key
+  PASS xcheck/schnorr-tampered-sig
+  PASS xcheck/schnorr-deterministic
+  PASS xcheck/feed-honest-accepted
+  PASS xcheck/feed-honest-median-close — median 97373.25 vs true 97412.5
+  PASS xcheck/feed-forged-dropped
+  PASS xcheck/feed-forged-still-accepted
+  PASS xcheck/feed-price-only-tamper-dropped
+  PASS xcheck/feed-price-only-tamper-still-accepted
+  PASS xcheck/feed-timestamp-only-tamper-dropped
+  PASS xcheck/feed-timestamp-only-tamper-still-accepted
+  PASS xcheck/feed-duplicate-signer-rejected
+  PASS xcheck/feed-duplicate-signer-counted-once
+  PASS xcheck/feed-below-quorum-rejected
+  PASS xcheck/feed-stale-rejected
+  PASS xcheck/feed-fallback-accepted
+  PASS xcheck/feed-fallback-distinct-signers
+  PASS xcheck/feed-fallback-keys-distinct-from-primary
+  PASS xcheck/timelock-early-rejected
+  PASS xcheck/timelock-on-time-accepted
+  PASS xcheck/dlp-recovered
+  PASS xcheck/dlp-beyond-bound-not-found
+  PASS xcheck/migration-DON-7-ECDSA-secp256k1
+  PASS xcheck/migration-daily-DON-7-ECDSA-secp256k1-hourly
+  PASS xcheck/migration-daily-DON-7-ECDSA-secp256k1-per-minute
+  PASS xcheck/migration-DON-7-ECDSA-P-256
+  PASS xcheck/migration-daily-DON-7-ECDSA-P-256-hourly
+  PASS xcheck/migration-daily-DON-7-ECDSA-P-256-per-minute
+  PASS xcheck/migration-DON-7-Ed25519
+  PASS xcheck/migration-daily-DON-7-Ed25519-hourly
+  PASS xcheck/migration-daily-DON-7-Ed25519-per-minute
+  PASS xcheck/migration-DON-7-Schnorr-secp256k1
+  PASS xcheck/migration-daily-DON-7-Schnorr-secp256k1-hourly
+  PASS xcheck/migration-daily-DON-7-Schnorr-secp256k1-per-minute
+  PASS xcheck/migration-DON-7-FROST-Ed25519
+  PASS xcheck/migration-daily-DON-7-FROST-Ed25519-hourly
+  PASS xcheck/migration-daily-DON-7-FROST-Ed25519-per-minute
+  PASS xcheck/migration-DON-7-Threshold-ECDSA-secp256k1
+  PASS xcheck/migration-daily-DON-7-Threshold-ECDSA-secp256k1-hourly
+  PASS xcheck/migration-daily-DON-7-Threshold-ECDSA-secp256k1-per-minute
+  PASS xcheck/migration-DON-7-Schnorr-aggregated
+  PASS xcheck/migration-daily-DON-7-Schnorr-aggregated-hourly
+  PASS xcheck/migration-daily-DON-7-Schnorr-aggregated-per-minute
+  PASS xcheck/migration-DON-7-Threshold-ML-DSA-87
+  PASS xcheck/migration-daily-DON-7-Threshold-ML-DSA-87-hourly
+  PASS xcheck/migration-daily-DON-7-Threshold-ML-DSA-87-per-minute
+  PASS xcheck/migration-DON-7-ML-DSA-44
+  PASS xcheck/migration-daily-DON-7-ML-DSA-44-hourly
+  PASS xcheck/migration-daily-DON-7-ML-DSA-44-per-minute
+  PASS xcheck/migration-DON-7-ML-DSA-65
+  PASS xcheck/migration-daily-DON-7-ML-DSA-65-hourly
+  PASS xcheck/migration-daily-DON-7-ML-DSA-65-per-minute
+  PASS xcheck/migration-DON-7-ML-DSA-87
+  PASS xcheck/migration-daily-DON-7-ML-DSA-87-hourly
+  PASS xcheck/migration-daily-DON-7-ML-DSA-87-per-minute
+  PASS xcheck/migration-DON-7-SLH-DSA-128s
+  PASS xcheck/migration-daily-DON-7-SLH-DSA-128s-hourly
+  PASS xcheck/migration-daily-DON-7-SLH-DSA-128s-per-minute
+  PASS xcheck/migration-DON-7-SLH-DSA-128f
+  PASS xcheck/migration-daily-DON-7-SLH-DSA-128f-hourly
+  PASS xcheck/migration-daily-DON-7-SLH-DSA-128f-per-minute
+  PASS xcheck/migration-DON-7-SLH-DSA-192s
+  PASS xcheck/migration-daily-DON-7-SLH-DSA-192s-hourly
+  PASS xcheck/migration-daily-DON-7-SLH-DSA-192s-per-minute
+  PASS xcheck/migration-DON-7-SLH-DSA-192f
+  PASS xcheck/migration-daily-DON-7-SLH-DSA-192f-hourly
+  PASS xcheck/migration-daily-DON-7-SLH-DSA-192f-per-minute
+  PASS xcheck/migration-DON-7-SLH-DSA-256s
+  PASS xcheck/migration-daily-DON-7-SLH-DSA-256s-hourly
+  PASS xcheck/migration-daily-DON-7-SLH-DSA-256s-per-minute
+  PASS xcheck/migration-DON-7-SLH-DSA-256f
+  PASS xcheck/migration-daily-DON-7-SLH-DSA-256f-hourly
+  PASS xcheck/migration-daily-DON-7-SLH-DSA-256f-per-minute
+  PASS xcheck/migration-DON-19-ECDSA-secp256k1
+  PASS xcheck/migration-daily-DON-19-ECDSA-secp256k1-hourly
+  PASS xcheck/migration-daily-DON-19-ECDSA-secp256k1-per-minute
+  PASS xcheck/migration-DON-19-ECDSA-P-256
+  PASS xcheck/migration-daily-DON-19-ECDSA-P-256-hourly
+  PASS xcheck/migration-daily-DON-19-ECDSA-P-256-per-minute
+  PASS xcheck/migration-DON-19-Ed25519
+  PASS xcheck/migration-daily-DON-19-Ed25519-hourly
+  PASS xcheck/migration-daily-DON-19-Ed25519-per-minute
+  PASS xcheck/migration-DON-19-Schnorr-secp256k1
+  PASS xcheck/migration-daily-DON-19-Schnorr-secp256k1-hourly
+  PASS xcheck/migration-daily-DON-19-Schnorr-secp256k1-per-minute
+  PASS xcheck/migration-DON-19-FROST-Ed25519
+  PASS xcheck/migration-daily-DON-19-FROST-Ed25519-hourly
+  PASS xcheck/migration-daily-DON-19-FROST-Ed25519-per-minute
+  PASS xcheck/migration-DON-19-Threshold-ECDSA-secp256k1
+  PASS xcheck/migration-daily-DON-19-Threshold-ECDSA-secp256k1-hourly
+  PASS xcheck/migration-daily-DON-19-Threshold-ECDSA-secp256k1-per-minute
+  PASS xcheck/migration-DON-19-Schnorr-aggregated
+  PASS xcheck/migration-daily-DON-19-Schnorr-aggregated-hourly
+  PASS xcheck/migration-daily-DON-19-Schnorr-aggregated-per-minute
+  PASS xcheck/migration-DON-19-Threshold-ML-DSA-87
+  PASS xcheck/migration-daily-DON-19-Threshold-ML-DSA-87-hourly
+  PASS xcheck/migration-daily-DON-19-Threshold-ML-DSA-87-per-minute
+  PASS xcheck/migration-DON-19-ML-DSA-44
+  PASS xcheck/migration-daily-DON-19-ML-DSA-44-hourly
+  PASS xcheck/migration-daily-DON-19-ML-DSA-44-per-minute
+  PASS xcheck/migration-DON-19-ML-DSA-65
+  PASS xcheck/migration-daily-DON-19-ML-DSA-65-hourly
+  PASS xcheck/migration-daily-DON-19-ML-DSA-65-per-minute
+  PASS xcheck/migration-DON-19-ML-DSA-87
+  PASS xcheck/migration-daily-DON-19-ML-DSA-87-hourly
+  PASS xcheck/migration-daily-DON-19-ML-DSA-87-per-minute
+  PASS xcheck/migration-DON-19-SLH-DSA-128s
+  PASS xcheck/migration-daily-DON-19-SLH-DSA-128s-hourly
+  PASS xcheck/migration-daily-DON-19-SLH-DSA-128s-per-minute
+  PASS xcheck/migration-DON-19-SLH-DSA-128f
+  PASS xcheck/migration-daily-DON-19-SLH-DSA-128f-hourly
+  PASS xcheck/migration-daily-DON-19-SLH-DSA-128f-per-minute
+  PASS xcheck/migration-DON-19-SLH-DSA-192s
+  PASS xcheck/migration-daily-DON-19-SLH-DSA-192s-hourly
+  PASS xcheck/migration-daily-DON-19-SLH-DSA-192s-per-minute
+  PASS xcheck/migration-DON-19-SLH-DSA-192f
+  PASS xcheck/migration-daily-DON-19-SLH-DSA-192f-hourly
+  PASS xcheck/migration-daily-DON-19-SLH-DSA-192f-per-minute
+  PASS xcheck/migration-DON-19-SLH-DSA-256s
+  PASS xcheck/migration-daily-DON-19-SLH-DSA-256s-hourly
+  PASS xcheck/migration-daily-DON-19-SLH-DSA-256s-per-minute
+  PASS xcheck/migration-DON-19-SLH-DSA-256f
+  PASS xcheck/migration-daily-DON-19-SLH-DSA-256f-hourly
+  PASS xcheck/migration-daily-DON-19-SLH-DSA-256f-per-minute
+  PASS xcheck/migration-DON-31-ECDSA-secp256k1
+  PASS xcheck/migration-daily-DON-31-ECDSA-secp256k1-hourly
+  PASS xcheck/migration-daily-DON-31-ECDSA-secp256k1-per-minute
+  PASS xcheck/migration-DON-31-ECDSA-P-256
+  PASS xcheck/migration-daily-DON-31-ECDSA-P-256-hourly
+  PASS xcheck/migration-daily-DON-31-ECDSA-P-256-per-minute
+  PASS xcheck/migration-DON-31-Ed25519
+  PASS xcheck/migration-daily-DON-31-Ed25519-hourly
+  PASS xcheck/migration-daily-DON-31-Ed25519-per-minute
+  PASS xcheck/migration-DON-31-Schnorr-secp256k1
+  PASS xcheck/migration-daily-DON-31-Schnorr-secp256k1-hourly
+  PASS xcheck/migration-daily-DON-31-Schnorr-secp256k1-per-minute
+  PASS xcheck/migration-DON-31-FROST-Ed25519
+  PASS xcheck/migration-daily-DON-31-FROST-Ed25519-hourly
+  PASS xcheck/migration-daily-DON-31-FROST-Ed25519-per-minute
+  PASS xcheck/migration-DON-31-Threshold-ECDSA-secp256k1
+  PASS xcheck/migration-daily-DON-31-Threshold-ECDSA-secp256k1-hourly
+  PASS xcheck/migration-daily-DON-31-Threshold-ECDSA-secp256k1-per-minute
+  PASS xcheck/migration-DON-31-Schnorr-aggregated
+  PASS xcheck/migration-daily-DON-31-Schnorr-aggregated-hourly
+  PASS xcheck/migration-daily-DON-31-Schnorr-aggregated-per-minute
+  PASS xcheck/migration-DON-31-Threshold-ML-DSA-87
+  PASS xcheck/migration-daily-DON-31-Threshold-ML-DSA-87-hourly
+  PASS xcheck/migration-daily-DON-31-Threshold-ML-DSA-87-per-minute
+  PASS xcheck/migration-DON-31-ML-DSA-44
+  PASS xcheck/migration-daily-DON-31-ML-DSA-44-hourly
+  PASS xcheck/migration-daily-DON-31-ML-DSA-44-per-minute
+  PASS xcheck/migration-DON-31-ML-DSA-65
+  PASS xcheck/migration-daily-DON-31-ML-DSA-65-hourly
+  PASS xcheck/migration-daily-DON-31-ML-DSA-65-per-minute
+  PASS xcheck/migration-DON-31-ML-DSA-87
+  PASS xcheck/migration-daily-DON-31-ML-DSA-87-hourly
+  PASS xcheck/migration-daily-DON-31-ML-DSA-87-per-minute
+  PASS xcheck/migration-DON-31-SLH-DSA-128s
+  PASS xcheck/migration-daily-DON-31-SLH-DSA-128s-hourly
+  PASS xcheck/migration-daily-DON-31-SLH-DSA-128s-per-minute
+  PASS xcheck/migration-DON-31-SLH-DSA-128f
+  PASS xcheck/migration-daily-DON-31-SLH-DSA-128f-hourly
+  PASS xcheck/migration-daily-DON-31-SLH-DSA-128f-per-minute
+  PASS xcheck/migration-DON-31-SLH-DSA-192s
+  PASS xcheck/migration-daily-DON-31-SLH-DSA-192s-hourly
+  PASS xcheck/migration-daily-DON-31-SLH-DSA-192s-per-minute
+  PASS xcheck/migration-DON-31-SLH-DSA-192f
+  PASS xcheck/migration-daily-DON-31-SLH-DSA-192f-hourly
+  PASS xcheck/migration-daily-DON-31-SLH-DSA-192f-per-minute
+  PASS xcheck/migration-DON-31-SLH-DSA-256s
+  PASS xcheck/migration-daily-DON-31-SLH-DSA-256s-hourly
+  PASS xcheck/migration-daily-DON-31-SLH-DSA-256s-per-minute
+  PASS xcheck/migration-DON-31-SLH-DSA-256f
+  PASS xcheck/migration-daily-DON-31-SLH-DSA-256f-hourly
+  PASS xcheck/migration-daily-DON-31-SLH-DSA-256f-per-minute
+  PASS xcheck/migration-Pyth-5-ECDSA-secp256k1
+  PASS xcheck/migration-daily-Pyth-5-ECDSA-secp256k1-hourly
+  PASS xcheck/migration-daily-Pyth-5-ECDSA-secp256k1-per-minute
+  PASS xcheck/migration-Pyth-5-ECDSA-P-256
+  PASS xcheck/migration-daily-Pyth-5-ECDSA-P-256-hourly
+  PASS xcheck/migration-daily-Pyth-5-ECDSA-P-256-per-minute
+  PASS xcheck/migration-Pyth-5-Ed25519
+  PASS xcheck/migration-daily-Pyth-5-Ed25519-hourly
+  PASS xcheck/migration-daily-Pyth-5-Ed25519-per-minute
+  PASS xcheck/migration-Pyth-5-Schnorr-secp256k1
+  PASS xcheck/migration-daily-Pyth-5-Schnorr-secp256k1-hourly
+  PASS xcheck/migration-daily-Pyth-5-Schnorr-secp256k1-per-minute
+  PASS xcheck/migration-Pyth-5-FROST-Ed25519
+  PASS xcheck/migration-daily-Pyth-5-FROST-Ed25519-hourly
+  PASS xcheck/migration-daily-Pyth-5-FROST-Ed25519-per-minute
+  PASS xcheck/migration-Pyth-5-Threshold-ECDSA-secp256k1
+  PASS xcheck/migration-daily-Pyth-5-Threshold-ECDSA-secp256k1-hourly
+  PASS xcheck/migration-daily-Pyth-5-Threshold-ECDSA-secp256k1-per-minute
+  PASS xcheck/migration-Pyth-5-Schnorr-aggregated
+  PASS xcheck/migration-daily-Pyth-5-Schnorr-aggregated-hourly
+  PASS xcheck/migration-daily-Pyth-5-Schnorr-aggregated-per-minute
+  PASS xcheck/migration-Pyth-5-Threshold-ML-DSA-87
+  PASS xcheck/migration-daily-Pyth-5-Threshold-ML-DSA-87-hourly
+  PASS xcheck/migration-daily-Pyth-5-Threshold-ML-DSA-87-per-minute
+  PASS xcheck/migration-Pyth-5-ML-DSA-44
+  PASS xcheck/migration-daily-Pyth-5-ML-DSA-44-hourly
+  PASS xcheck/migration-daily-Pyth-5-ML-DSA-44-per-minute
+  PASS xcheck/migration-Pyth-5-ML-DSA-65
+  PASS xcheck/migration-daily-Pyth-5-ML-DSA-65-hourly
+  PASS xcheck/migration-daily-Pyth-5-ML-DSA-65-per-minute
+  PASS xcheck/migration-Pyth-5-ML-DSA-87
+  PASS xcheck/migration-daily-Pyth-5-ML-DSA-87-hourly
+  PASS xcheck/migration-daily-Pyth-5-ML-DSA-87-per-minute
+  PASS xcheck/migration-Pyth-5-SLH-DSA-128s
+  PASS xcheck/migration-daily-Pyth-5-SLH-DSA-128s-hourly
+  PASS xcheck/migration-daily-Pyth-5-SLH-DSA-128s-per-minute
+  PASS xcheck/migration-Pyth-5-SLH-DSA-128f
+  PASS xcheck/migration-daily-Pyth-5-SLH-DSA-128f-hourly
+  PASS xcheck/migration-daily-Pyth-5-SLH-DSA-128f-per-minute
+  PASS xcheck/migration-Pyth-5-SLH-DSA-192s
+  PASS xcheck/migration-daily-Pyth-5-SLH-DSA-192s-hourly
+  PASS xcheck/migration-daily-Pyth-5-SLH-DSA-192s-per-minute
+  PASS xcheck/migration-Pyth-5-SLH-DSA-192f
+  PASS xcheck/migration-daily-Pyth-5-SLH-DSA-192f-hourly
+  PASS xcheck/migration-daily-Pyth-5-SLH-DSA-192f-per-minute
+  PASS xcheck/migration-Pyth-5-SLH-DSA-256s
+  PASS xcheck/migration-daily-Pyth-5-SLH-DSA-256s-hourly
+  PASS xcheck/migration-daily-Pyth-5-SLH-DSA-256s-per-minute
+  PASS xcheck/migration-Pyth-5-SLH-DSA-256f
+  PASS xcheck/migration-daily-Pyth-5-SLH-DSA-256f-hourly
+  PASS xcheck/migration-daily-Pyth-5-SLH-DSA-256f-per-minute
+  PASS xcheck/migration-Wormhole-19-ECDSA-secp256k1
+  PASS xcheck/migration-daily-Wormhole-19-ECDSA-secp256k1-hourly
+  PASS xcheck/migration-daily-Wormhole-19-ECDSA-secp256k1-per-minute
+  PASS xcheck/migration-Wormhole-19-ECDSA-P-256
+  PASS xcheck/migration-daily-Wormhole-19-ECDSA-P-256-hourly
+  PASS xcheck/migration-daily-Wormhole-19-ECDSA-P-256-per-minute
+  PASS xcheck/migration-Wormhole-19-Ed25519
+  PASS xcheck/migration-daily-Wormhole-19-Ed25519-hourly
+  PASS xcheck/migration-daily-Wormhole-19-Ed25519-per-minute
+  PASS xcheck/migration-Wormhole-19-Schnorr-secp256k1
+  PASS xcheck/migration-daily-Wormhole-19-Schnorr-secp256k1-hourly
+  PASS xcheck/migration-daily-Wormhole-19-Schnorr-secp256k1-per-minute
+  PASS xcheck/migration-Wormhole-19-FROST-Ed25519
+  PASS xcheck/migration-daily-Wormhole-19-FROST-Ed25519-hourly
+  PASS xcheck/migration-daily-Wormhole-19-FROST-Ed25519-per-minute
+  PASS xcheck/migration-Wormhole-19-Threshold-ECDSA-secp256k1
+  PASS xcheck/migration-daily-Wormhole-19-Threshold-ECDSA-secp256k1-hourly
+  PASS xcheck/migration-daily-Wormhole-19-Threshold-ECDSA-secp256k1-per-minute
+  PASS xcheck/migration-Wormhole-19-Schnorr-aggregated
+  PASS xcheck/migration-daily-Wormhole-19-Schnorr-aggregated-hourly
+  PASS xcheck/migration-daily-Wormhole-19-Schnorr-aggregated-per-minute
+  PASS xcheck/migration-Wormhole-19-Threshold-ML-DSA-87
+  PASS xcheck/migration-daily-Wormhole-19-Threshold-ML-DSA-87-hourly
+  PASS xcheck/migration-daily-Wormhole-19-Threshold-ML-DSA-87-per-minute
+  PASS xcheck/migration-Wormhole-19-ML-DSA-44
+  PASS xcheck/migration-daily-Wormhole-19-ML-DSA-44-hourly
+  PASS xcheck/migration-daily-Wormhole-19-ML-DSA-44-per-minute
+  PASS xcheck/migration-Wormhole-19-ML-DSA-65
+  PASS xcheck/migration-daily-Wormhole-19-ML-DSA-65-hourly
+  PASS xcheck/migration-daily-Wormhole-19-ML-DSA-65-per-minute
+  PASS xcheck/migration-Wormhole-19-ML-DSA-87
+  PASS xcheck/migration-daily-Wormhole-19-ML-DSA-87-hourly
+  PASS xcheck/migration-daily-Wormhole-19-ML-DSA-87-per-minute
+  PASS xcheck/migration-Wormhole-19-SLH-DSA-128s
+  PASS xcheck/migration-daily-Wormhole-19-SLH-DSA-128s-hourly
+  PASS xcheck/migration-daily-Wormhole-19-SLH-DSA-128s-per-minute
+  PASS xcheck/migration-Wormhole-19-SLH-DSA-128f
+  PASS xcheck/migration-daily-Wormhole-19-SLH-DSA-128f-hourly
+  PASS xcheck/migration-daily-Wormhole-19-SLH-DSA-128f-per-minute
+  PASS xcheck/migration-Wormhole-19-SLH-DSA-192s
+  PASS xcheck/migration-daily-Wormhole-19-SLH-DSA-192s-hourly
+  PASS xcheck/migration-daily-Wormhole-19-SLH-DSA-192s-per-minute
+  PASS xcheck/migration-Wormhole-19-SLH-DSA-192f
+  PASS xcheck/migration-daily-Wormhole-19-SLH-DSA-192f-hourly
+  PASS xcheck/migration-daily-Wormhole-19-SLH-DSA-192f-per-minute
+  PASS xcheck/migration-Wormhole-19-SLH-DSA-256s
+  PASS xcheck/migration-daily-Wormhole-19-SLH-DSA-256s-hourly
+  PASS xcheck/migration-daily-Wormhole-19-SLH-DSA-256s-per-minute
+  PASS xcheck/migration-Wormhole-19-SLH-DSA-256f
+  PASS xcheck/migration-daily-Wormhole-19-SLH-DSA-256f-hourly
+  PASS xcheck/migration-daily-Wormhole-19-SLH-DSA-256f-per-minute
+  PASS xcheck/migration-XRPL-single-ECDSA-secp256k1
+  PASS xcheck/migration-daily-XRPL-single-ECDSA-secp256k1-hourly
+  PASS xcheck/migration-daily-XRPL-single-ECDSA-secp256k1-per-minute
+  PASS xcheck/migration-XRPL-single-ECDSA-P-256
+  PASS xcheck/migration-daily-XRPL-single-ECDSA-P-256-hourly
+  PASS xcheck/migration-daily-XRPL-single-ECDSA-P-256-per-minute
+  PASS xcheck/migration-XRPL-single-Ed25519
+  PASS xcheck/migration-daily-XRPL-single-Ed25519-hourly
+  PASS xcheck/migration-daily-XRPL-single-Ed25519-per-minute
+  PASS xcheck/migration-XRPL-single-Schnorr-secp256k1
+  PASS xcheck/migration-daily-XRPL-single-Schnorr-secp256k1-hourly
+  PASS xcheck/migration-daily-XRPL-single-Schnorr-secp256k1-per-minute
+  PASS xcheck/migration-XRPL-single-FROST-Ed25519
+  PASS xcheck/migration-daily-XRPL-single-FROST-Ed25519-hourly
+  PASS xcheck/migration-daily-XRPL-single-FROST-Ed25519-per-minute
+  PASS xcheck/migration-XRPL-single-Threshold-ECDSA-secp256k1
+  PASS xcheck/migration-daily-XRPL-single-Threshold-ECDSA-secp256k1-hourly
+  PASS xcheck/migration-daily-XRPL-single-Threshold-ECDSA-secp256k1-per-minute
+  PASS xcheck/migration-XRPL-single-Schnorr-aggregated
+  PASS xcheck/migration-daily-XRPL-single-Schnorr-aggregated-hourly
+  PASS xcheck/migration-daily-XRPL-single-Schnorr-aggregated-per-minute
+  PASS xcheck/migration-XRPL-single-Threshold-ML-DSA-87
+  PASS xcheck/migration-daily-XRPL-single-Threshold-ML-DSA-87-hourly
+  PASS xcheck/migration-daily-XRPL-single-Threshold-ML-DSA-87-per-minute
+  PASS xcheck/migration-XRPL-single-ML-DSA-44
+  PASS xcheck/migration-daily-XRPL-single-ML-DSA-44-hourly
+  PASS xcheck/migration-daily-XRPL-single-ML-DSA-44-per-minute
+  PASS xcheck/migration-XRPL-single-ML-DSA-65
+  PASS xcheck/migration-daily-XRPL-single-ML-DSA-65-hourly
+  PASS xcheck/migration-daily-XRPL-single-ML-DSA-65-per-minute
+  PASS xcheck/migration-XRPL-single-ML-DSA-87
+  PASS xcheck/migration-daily-XRPL-single-ML-DSA-87-hourly
+  PASS xcheck/migration-daily-XRPL-single-ML-DSA-87-per-minute
+  PASS xcheck/migration-XRPL-single-SLH-DSA-128s
+  PASS xcheck/migration-daily-XRPL-single-SLH-DSA-128s-hourly
+  PASS xcheck/migration-daily-XRPL-single-SLH-DSA-128s-per-minute
+  PASS xcheck/migration-XRPL-single-SLH-DSA-128f
+  PASS xcheck/migration-daily-XRPL-single-SLH-DSA-128f-hourly
+  PASS xcheck/migration-daily-XRPL-single-SLH-DSA-128f-per-minute
+  PASS xcheck/migration-XRPL-single-SLH-DSA-192s
+  PASS xcheck/migration-daily-XRPL-single-SLH-DSA-192s-hourly
+  PASS xcheck/migration-daily-XRPL-single-SLH-DSA-192s-per-minute
+  PASS xcheck/migration-XRPL-single-SLH-DSA-192f
+  PASS xcheck/migration-daily-XRPL-single-SLH-DSA-192f-hourly
+  PASS xcheck/migration-daily-XRPL-single-SLH-DSA-192f-per-minute
+  PASS xcheck/migration-XRPL-single-SLH-DSA-256s
+  PASS xcheck/migration-daily-XRPL-single-SLH-DSA-256s-hourly
+  PASS xcheck/migration-daily-XRPL-single-SLH-DSA-256s-per-minute
+  PASS xcheck/migration-XRPL-single-SLH-DSA-256f
+  PASS xcheck/migration-daily-XRPL-single-SLH-DSA-256f-hourly
+  PASS xcheck/migration-daily-XRPL-single-SLH-DSA-256f-per-minute
+  PASS xcheck/staleness-60
+  PASS xcheck/staleness-3600
+  PASS xcheck/anchor-mldsa87-sig
+  PASS xcheck/anchor-slhdsa128s-sig
+  PASS xcheck/anchor-ed25519-sig
+  PASS xcheck/anchor-ecdsa-secp256k1-sig
+  PASS xcheck/anchor-frost-sig
+  PASS xcheck/timing-label-source
+  PASS xcheck/timing-label
+
+RESULT: all 567 checks PASSED
+
+--- 3. regenerate deterministic manifests (snapshot transcripts pending) ---
+wrote SHA256SUMS (25 files)
+2d4729c851430604f352adb7e4fc5d5a7268991805e130fda3cfb8448b03fae2  ./.github/workflows/reproduce.yml
+a73ae0a91bb6181914dbdd741a2f67dd87aa62c4f0fbf044ac3575138715968e  ./CITATIONS.md
+2d15d75bfe7d46195cdbe07ddd8faff23138646e815e4b4c7ccda295ce13945b  ./LICENSE
+c7b971d8ebf5759e3ff4172a3afceee0bb635549cb9d8848a17b86b3f8ef241f  ./README.md
+001f39ee549ee410dcc8a4c5181eb751ce58344b24bd52f62fc242a0b686d978  ./index.html
+74e150400cf3dfe70349a01eb1f2648fc34f9e69c6a91235812b090abe3c66a5  ./model/oracle_demo.py
+81dcf13831598f8aebd9ed89963d9d1f2eb325837274092e27681a56b686243b  ./model/oracle_models.py
+3c2d64859289aa0dd4c00da3b0f0385e0de75a6c1bd6f2523e304336a4bad5a5  ./model/parameters.py
+63607ba581d9a5a5b7982b990eaf3cb2abe45ce80ec1859444b50e4321f09cde  ./model/run.py
+05fd2407e64d36825f897057fc8871f56cd3c3b7f9d483ea3d2b1f325b9ebf0a  ./model/selftest.py
+7db45133356daa9bb26917832b3b521c3e23ead0a185da19711f2ed015abec6d  ./outputs/kat_selftest.log
+cb146318a5ab3c0c4671b590617ca9584c1c7bf29ab5c40ef7f777ffadf48871  ./outputs/results.json
+7121478b55fadc106fedbf8bde67cf0f509d3e93c5a21a16329046902aceca64  ./outputs/sizes_table.txt
+abebbdf7864c6af52d15088ae05c67f598155c97d3a5b146141448dd973f301a  ./reports/benchmarks.md
+383afd6db316493fe3423e610372298000bfc1b8e484da074840033d716f4b2f  ./reports/claim-index.md
+6a376e53e0ead75d41cb28d23ad3da4505d4843b663ac0d7c7a17e348266fb09  ./reports/failure-modes.md
+6b8755804d654a65263849621c483185a9d3ffcba26bd51c4c8dc553330ade9c  ./reports/migration-roadmap.md
+7d75e00c6736531d6e3013c1ff24b354f3ec190aafa369b35d6afedaa29e885b  ./research/research-report.md
+d713576779088d5094875709313aafd2fa8616e3858cba72ee95e43c85a2da51  ./scripts/check_claims.py
+f91695dfb9485e4e8c7ad10dfaf7e910d2ef5aa0e100dba04cfe0184c034e56e  ./scripts/check_narrative.py
+ba1b2489d37c75622921855cd07b1b28e0697a094f0cc2081511d2efde67f246  ./scripts/clean_reproduce.sh
+f769f434316326cf2a96bdf06ef229d57d471c9ea81c5cea6a5ec09f33121c82  ./scripts/make_manifests.sh
+465d176a50d65d3c6e40ee300b8c8cb4a70cb0f761b5dbd94363820476d3683a  ./scripts/mutation_tests.py
+edaf5fb9385d8b46a2ef04f1d4fc129bac15c2e1b2585fb3881255341ba3e3d0  ./scripts/run_all.sh
+e9f08d1cac6d522ca24abc738bf95560a0cf97a2b20bcda2dfebbfe065f4241e  ./scripts/verify_digests.sh
+wrote outputs/SHA256SUMS (3 files)
+cb146318a5ab3c0c4671b590617ca9584c1c7bf29ab5c40ef7f777ffadf48871  results.json
+7121478b55fadc106fedbf8bde67cf0f509d3e93c5a21a16329046902aceca64  sizes_table.txt
+7db45133356daa9bb26917832b3b521c3e23ead0a185da19711f2ed015abec6d  kat_selftest.log
+wrote outputs/SNAPSHOT-SHA256SUMS (3 files)
+1ae159cc98c9b81a273788b73c176d19cf120760d269018047dd5acdde5931c0  provenance.json
+2530032a3a2e882ed199bbd90d4fb3f30eeaccfe5bff0458390e4da8a26a3946  timings.json
+273193cf06b022a650d371085a0592968cf35470c9c86fb4bb1b2bfb3b54d182  benchmark.log
+wrote MANIFESTS.md
+
+--- 4. verify digests (root + per-outputs; snapshot skipped mid-run) ---
+--- root manifest ---
+./.github/workflows/reproduce.yml: OK
+./CITATIONS.md: OK
+./LICENSE: OK
+./README.md: OK
+./index.html: OK
+./model/oracle_demo.py: OK
+./model/oracle_models.py: OK
+./model/parameters.py: OK
+./model/run.py: OK
+./model/selftest.py: OK
+./outputs/kat_selftest.log: OK
+./outputs/results.json: OK
+./outputs/sizes_table.txt: OK
+./reports/benchmarks.md: OK
+./reports/claim-index.md: OK
+./reports/failure-modes.md: OK
+./reports/migration-roadmap.md: OK
+./research/research-report.md: OK
+./scripts/check_claims.py: OK
+./scripts/check_narrative.py: OK
+./scripts/clean_reproduce.sh: OK
+./scripts/make_manifests.sh: OK
+./scripts/mutation_tests.py: OK
+./scripts/run_all.sh: OK
+./scripts/verify_digests.sh: OK
+--- per-outputs manifest ---
+results.json: OK
+sizes_table.txt: OK
+kat_selftest.log: OK
+--- snapshot manifest SKIPPED (mid-run; see header) ---
+
+--- 5. mutation tests (broken parameters must FAIL) ---
+=== mutation tests (broken parameters must FAIL) ===
+  DETECTED mldsa87_sig_wrong (ML-DSA-87 signature 4627 -> 4626): failed checks: ['tables/ml-dsa-87-sizes', 'tables/report-mldsa87-quorum11', 'xcheck/sig-ML-DSA-87', 'xcheck/report-DON-7-ML-DSA-87', 'xcheck/report-DON-19-ML-DSA-87', 'xcheck/report-DON-31-ML-DSA-87', 'xcheck/report-Pyth-5-ML-DSA-87', 'xcheck/report-Wormhole-19-ML-DSA-87', 'xcheck/report-XRPL-single-ML-DSA-87', 'xcheck/scaling-ML-DSA-87', 'xcheck/migration-DON-7-ML-DSA-87', 'xcheck/migration-daily-DON-7-ML-DSA-87-hourly', 'xcheck/migration-daily-DON-7-ML-DSA-87-per-minute', 'xcheck/migration-DON-19-ML-DSA-87', 'xcheck/migration-daily-DON-19-ML-DSA-87-hourly', 'xcheck/migration-daily-DON-19-ML-DSA-87-per-minute', 'xcheck/migration-DON-31-ML-DSA-87', 'xcheck/migration-daily-DON-31-ML-DSA-87-hourly', 'xcheck/migration-daily-DON-31-ML-DSA-87-per-minute', 'xcheck/migration-Pyth-5-ML-DSA-87', 'xcheck/migration-daily-Pyth-5-ML-DSA-87-hourly', 'xcheck/migration-daily-Pyth-5-ML-DSA-87-per-minute', 'xcheck/migration-Wormhole-19-ML-DSA-87', 'xcheck/migration-daily-Wormhole-19-ML-DSA-87-hourly', 'xcheck/migration-daily-Wormhole-19-ML-DSA-87-per-minute', 'xcheck/migration-XRPL-single-ML-DSA-87', 'xcheck/migration-daily-XRPL-single-ML-DSA-87-hourly', 'xcheck/migration-daily-XRPL-single-ML-DSA-87-per-minute'] (expected marker: tables/ml-dsa-87-sizes)
+  DETECTED slhdsa128s_sig_wrong (SLH-DSA-128s signature 7856 -> 7855): failed checks: ['tables/slh-dsa-128s-sizes', 'xcheck/sig-SLH-DSA-128s', 'xcheck/report-DON-7-SLH-DSA-128s', 'xcheck/report-DON-19-SLH-DSA-128s', 'xcheck/report-DON-31-SLH-DSA-128s', 'xcheck/report-Pyth-5-SLH-DSA-128s', 'xcheck/report-Wormhole-19-SLH-DSA-128s', 'xcheck/report-XRPL-single-SLH-DSA-128s', 'xcheck/scaling-SLH-DSA-128s', 'xcheck/migration-DON-7-SLH-DSA-128s', 'xcheck/migration-daily-DON-7-SLH-DSA-128s-hourly', 'xcheck/migration-daily-DON-7-SLH-DSA-128s-per-minute', 'xcheck/migration-DON-19-SLH-DSA-128s', 'xcheck/migration-daily-DON-19-SLH-DSA-128s-hourly', 'xcheck/migration-daily-DON-19-SLH-DSA-128s-per-minute', 'xcheck/migration-DON-31-SLH-DSA-128s', 'xcheck/migration-daily-DON-31-SLH-DSA-128s-hourly', 'xcheck/migration-daily-DON-31-SLH-DSA-128s-per-minute', 'xcheck/migration-Pyth-5-SLH-DSA-128s', 'xcheck/migration-daily-Pyth-5-SLH-DSA-128s-hourly', 'xcheck/migration-daily-Pyth-5-SLH-DSA-128s-per-minute', 'xcheck/migration-Wormhole-19-SLH-DSA-128s', 'xcheck/migration-daily-Wormhole-19-SLH-DSA-128s-hourly', 'xcheck/migration-daily-Wormhole-19-SLH-DSA-128s-per-minute', 'xcheck/migration-XRPL-single-SLH-DSA-128s', 'xcheck/migration-daily-XRPL-single-SLH-DSA-128s-hourly', 'xcheck/migration-daily-XRPL-single-SLH-DSA-128s-per-minute'] (expected marker: tables/slh-dsa-128s-sizes)
+  DETECTED ecdsa_secp256k1_sig_wrong (65 -> 64): failed checks: ['tables/ecdsa-secp256k1-65', 'tables/report-ecdsa-quorum11', 'tables/report-ecdsa-quorum11-with-keys', 'xcheck/sig-ECDSA-secp256k1', 'xcheck/report-DON-7-ECDSA-secp256k1', 'xcheck/report-DON-19-ECDSA-secp256k1', 'xcheck/report-DON-31-ECDSA-secp256k1', 'xcheck/report-Pyth-5-ECDSA-secp256k1', 'xcheck/report-Wormhole-19-ECDSA-secp256k1', 'xcheck/report-XRPL-single-ECDSA-secp256k1', 'xcheck/scaling-ECDSA-secp256k1', 'xcheck/migration-DON-7-ECDSA-secp256k1', 'xcheck/migration-daily-DON-7-ECDSA-secp256k1-hourly', 'xcheck/migration-daily-DON-7-ECDSA-secp256k1-per-minute', 'xcheck/migration-DON-19-ECDSA-secp256k1', 'xcheck/migration-daily-DON-19-ECDSA-secp256k1-hourly', 'xcheck/migration-daily-DON-19-ECDSA-secp256k1-per-minute', 'xcheck/migration-DON-31-ECDSA-secp256k1', 'xcheck/migration-daily-DON-31-ECDSA-secp256k1-hourly', 'xcheck/migration-daily-DON-31-ECDSA-secp256k1-per-minute', 'xcheck/migration-Pyth-5-ECDSA-secp256k1', 'xcheck/migration-daily-Pyth-5-ECDSA-secp256k1-hourly', 'xcheck/migration-daily-Pyth-5-ECDSA-secp256k1-per-minute', 'xcheck/migration-Wormhole-19-ECDSA-secp256k1', 'xcheck/migration-daily-Wormhole-19-ECDSA-secp256k1-hourly', 'xcheck/migration-daily-Wormhole-19-ECDSA-secp256k1-per-minute', 'xcheck/migration-XRPL-single-ECDSA-secp256k1', 'xcheck/migration-daily-XRPL-single-ECDSA-secp256k1-hourly', 'xcheck/migration-daily-XRPL-single-ECDSA-secp256k1-per-minute'] (expected marker: tables/ecdsa-secp256k1-65)
+  DETECTED assumption_flip (Ed25519 shor_vulnerable True -> False): failed checks: ['tables/registry-flag-Ed25519', 'xcheck/assumption-shor-Ed25519'] (expected marker: tables/registry-flag-Ed25519)
+  DETECTED report_header_wrong (header 96 -> 97 bytes): failed checks: ['tables/report-ecdsa-quorum11', 'tables/report-mldsa87-quorum11', 'tables/report-slhdsa256f-quorum11', 'tables/report-frost-quorum11-constant', 'tables/report-threshold-mldsa-quorum11-constant', 'tables/report-ecdsa-quorum11-with-keys', 'xcheck/report-DON-7-ECDSA-secp256k1', 'xcheck/report-DON-7-ECDSA-P-256', 'xcheck/report-DON-7-Ed25519', 'xcheck/report-DON-7-Schnorr-secp256k1', 'xcheck/report-DON-7-FROST-Ed25519', 'xcheck/report-DON-7-Threshold-ECDSA-secp256k1', 'xcheck/report-DON-7-Schnorr-aggregated', 'xcheck/report-DON-7-Threshold-ML-DSA-87', 'xcheck/report-DON-7-ML-DSA-44', 'xcheck/report-DON-7-ML-DSA-65', 'xcheck/report-DON-7-ML-DSA-87', 'xcheck/report-DON-7-SLH-DSA-128s', 'xcheck/report-DON-7-SLH-DSA-128f', 'xcheck/report-DON-7-SLH-DSA-192s', 'xcheck/report-DON-7-SLH-DSA-192f', 'xcheck/report-DON-7-SLH-DSA-256s', 'xcheck/report-DON-7-SLH-DSA-256f', 'xcheck/report-DON-19-ECDSA-secp256k1', 'xcheck/report-DON-19-ECDSA-P-256', 'xcheck/report-DON-19-Ed25519', 'xcheck/report-DON-19-Schnorr-secp256k1', 'xcheck/report-DON-19-FROST-Ed25519', 'xcheck/report-DON-19-Threshold-ECDSA-secp256k1', 'xcheck/report-DON-19-Schnorr-aggregated', 'xcheck/report-DON-19-Threshold-ML-DSA-87', 'xcheck/report-DON-19-ML-DSA-44', 'xcheck/report-DON-19-ML-DSA-65', 'xcheck/report-DON-19-ML-DSA-87', 'xcheck/report-DON-19-SLH-DSA-128s', 'xcheck/report-DON-19-SLH-DSA-128f', 'xcheck/report-DON-19-SLH-DSA-192s', 'xcheck/report-DON-19-SLH-DSA-192f', 'xcheck/report-DON-19-SLH-DSA-256s', 'xcheck/report-DON-19-SLH-DSA-256f', 'xcheck/report-DON-31-ECDSA-secp256k1', 'xcheck/report-DON-31-ECDSA-P-256', 'xcheck/report-DON-31-Ed25519', 'xcheck/report-DON-31-Schnorr-secp256k1', 'xcheck/report-DON-31-FROST-Ed25519', 'xcheck/report-DON-31-Threshold-ECDSA-secp256k1', 'xcheck/report-DON-31-Schnorr-aggregated', 'xcheck/report-DON-31-Threshold-ML-DSA-87', 'xcheck/report-DON-31-ML-DSA-44', 'xcheck/report-DON-31-ML-DSA-65', 'xcheck/report-DON-31-ML-DSA-87', 'xcheck/report-DON-31-SLH-DSA-128s', 'xcheck/report-DON-31-SLH-DSA-128f', 'xcheck/report-DON-31-SLH-DSA-192s', 'xcheck/report-DON-31-SLH-DSA-192f', 'xcheck/report-DON-31-SLH-DSA-256s', 'xcheck/report-DON-31-SLH-DSA-256f', 'xcheck/report-Pyth-5-ECDSA-secp256k1', 'xcheck/report-Pyth-5-ECDSA-P-256', 'xcheck/report-Pyth-5-Ed25519', 'xcheck/report-Pyth-5-Schnorr-secp256k1', 'xcheck/report-Pyth-5-FROST-Ed25519', 'xcheck/report-Pyth-5-Threshold-ECDSA-secp256k1', 'xcheck/report-Pyth-5-Schnorr-aggregated', 'xcheck/report-Pyth-5-Threshold-ML-DSA-87', 'xcheck/report-Pyth-5-ML-DSA-44', 'xcheck/report-Pyth-5-ML-DSA-65', 'xcheck/report-Pyth-5-ML-DSA-87', 'xcheck/report-Pyth-5-SLH-DSA-128s', 'xcheck/report-Pyth-5-SLH-DSA-128f', 'xcheck/report-Pyth-5-SLH-DSA-192s', 'xcheck/report-Pyth-5-SLH-DSA-192f', 'xcheck/report-Pyth-5-SLH-DSA-256s', 'xcheck/report-Pyth-5-SLH-DSA-256f', 'xcheck/report-Wormhole-19-ECDSA-secp256k1', 'xcheck/report-Wormhole-19-ECDSA-P-256', 'xcheck/report-Wormhole-19-Ed25519', 'xcheck/report-Wormhole-19-Schnorr-secp256k1', 'xcheck/report-Wormhole-19-FROST-Ed25519', 'xcheck/report-Wormhole-19-Threshold-ECDSA-secp256k1', 'xcheck/report-Wormhole-19-Schnorr-aggregated', 'xcheck/report-Wormhole-19-Threshold-ML-DSA-87', 'xcheck/report-Wormhole-19-ML-DSA-44', 'xcheck/report-Wormhole-19-ML-DSA-65', 'xcheck/report-Wormhole-19-ML-DSA-87', 'xcheck/report-Wormhole-19-SLH-DSA-128s', 'xcheck/report-Wormhole-19-SLH-DSA-128f', 'xcheck/report-Wormhole-19-SLH-DSA-192s', 'xcheck/report-Wormhole-19-SLH-DSA-192f', 'xcheck/report-Wormhole-19-SLH-DSA-256s', 'xcheck/report-Wormhole-19-SLH-DSA-256f', 'xcheck/report-XRPL-single-ECDSA-secp256k1', 'xcheck/report-XRPL-single-ECDSA-P-256', 'xcheck/report-XRPL-single-Ed25519', 'xcheck/report-XRPL-single-Schnorr-secp256k1', 'xcheck/report-XRPL-single-FROST-Ed25519', 'xcheck/report-XRPL-single-Threshold-ECDSA-secp256k1', 'xcheck/report-XRPL-single-Schnorr-aggregated', 'xcheck/report-XRPL-single-Threshold-ML-DSA-87', 'xcheck/report-XRPL-single-ML-DSA-44', 'xcheck/report-XRPL-single-ML-DSA-65', 'xcheck/report-XRPL-single-ML-DSA-87', 'xcheck/report-XRPL-single-SLH-DSA-128s', 'xcheck/report-XRPL-single-SLH-DSA-128f', 'xcheck/report-XRPL-single-SLH-DSA-192s', 'xcheck/report-XRPL-single-SLH-DSA-192f', 'xcheck/report-XRPL-single-SLH-DSA-256s', 'xcheck/report-XRPL-single-SLH-DSA-256f', 'xcheck/scaling-ECDSA-secp256k1', 'xcheck/scaling-ECDSA-P-256', 'xcheck/scaling-Ed25519', 'xcheck/scaling-Schnorr-secp256k1', 'xcheck/scaling-ML-DSA-44', 'xcheck/scaling-ML-DSA-65', 'xcheck/scaling-ML-DSA-87', 'xcheck/scaling-SLH-DSA-128s', 'xcheck/scaling-SLH-DSA-128f', 'xcheck/scaling-SLH-DSA-192s', 'xcheck/scaling-SLH-DSA-192f', 'xcheck/scaling-SLH-DSA-256s', 'xcheck/scaling-SLH-DSA-256f', 'xcheck/migration-DON-7-ECDSA-secp256k1', 'xcheck/migration-daily-DON-7-ECDSA-secp256k1-hourly', 'xcheck/migration-daily-DON-7-ECDSA-secp256k1-per-minute', 'xcheck/migration-DON-7-ECDSA-P-256', 'xcheck/migration-daily-DON-7-ECDSA-P-256-hourly', 'xcheck/migration-daily-DON-7-ECDSA-P-256-per-minute', 'xcheck/migration-DON-7-Ed25519', 'xcheck/migration-daily-DON-7-Ed25519-hourly', 'xcheck/migration-daily-DON-7-Ed25519-per-minute', 'xcheck/migration-DON-7-Schnorr-secp256k1', 'xcheck/migration-daily-DON-7-Schnorr-secp256k1-hourly', 'xcheck/migration-daily-DON-7-Schnorr-secp256k1-per-minute', 'xcheck/migration-DON-7-FROST-Ed25519', 'xcheck/migration-daily-DON-7-FROST-Ed25519-hourly', 'xcheck/migration-daily-DON-7-FROST-Ed25519-per-minute', 'xcheck/migration-DON-7-Threshold-ECDSA-secp256k1', 'xcheck/migration-daily-DON-7-Threshold-ECDSA-secp256k1-hourly', 'xcheck/migration-daily-DON-7-Threshold-ECDSA-secp256k1-per-minute', 'xcheck/migration-DON-7-Schnorr-aggregated', 'xcheck/migration-daily-DON-7-Schnorr-aggregated-hourly', 'xcheck/migration-daily-DON-7-Schnorr-aggregated-per-minute', 'xcheck/migration-DON-7-Threshold-ML-DSA-87', 'xcheck/migration-daily-DON-7-Threshold-ML-DSA-87-hourly', 'xcheck/migration-daily-DON-7-Threshold-ML-DSA-87-per-minute', 'xcheck/migration-DON-7-ML-DSA-44', 'xcheck/migration-daily-DON-7-ML-DSA-44-hourly', 'xcheck/migration-daily-DON-7-ML-DSA-44-per-minute', 'xcheck/migration-DON-7-ML-DSA-65', 'xcheck/migration-daily-DON-7-ML-DSA-65-hourly', 'xcheck/migration-daily-DON-7-ML-DSA-65-per-minute', 'xcheck/migration-DON-7-ML-DSA-87', 'xcheck/migration-daily-DON-7-ML-DSA-87-hourly', 'xcheck/migration-daily-DON-7-ML-DSA-87-per-minute', 'xcheck/migration-DON-7-SLH-DSA-128s', 'xcheck/migration-daily-DON-7-SLH-DSA-128s-hourly', 'xcheck/migration-daily-DON-7-SLH-DSA-128s-per-minute', 'xcheck/migration-DON-7-SLH-DSA-128f', 'xcheck/migration-daily-DON-7-SLH-DSA-128f-hourly', 'xcheck/migration-daily-DON-7-SLH-DSA-128f-per-minute', 'xcheck/migration-DON-7-SLH-DSA-192s', 'xcheck/migration-daily-DON-7-SLH-DSA-192s-hourly', 'xcheck/migration-daily-DON-7-SLH-DSA-192s-per-minute', 'xcheck/migration-DON-7-SLH-DSA-192f', 'xcheck/migration-daily-DON-7-SLH-DSA-192f-hourly', 'xcheck/migration-daily-DON-7-SLH-DSA-192f-per-minute', 'xcheck/migration-DON-7-SLH-DSA-256s', 'xcheck/migration-daily-DON-7-SLH-DSA-256s-hourly', 'xcheck/migration-daily-DON-7-SLH-DSA-256s-per-minute', 'xcheck/migration-DON-7-SLH-DSA-256f', 'xcheck/migration-daily-DON-7-SLH-DSA-256f-hourly', 'xcheck/migration-daily-DON-7-SLH-DSA-256f-per-minute', 'xcheck/migration-DON-19-ECDSA-secp256k1', 'xcheck/migration-daily-DON-19-ECDSA-secp256k1-hourly', 'xcheck/migration-daily-DON-19-ECDSA-secp256k1-per-minute', 'xcheck/migration-DON-19-ECDSA-P-256', 'xcheck/migration-daily-DON-19-ECDSA-P-256-hourly', 'xcheck/migration-daily-DON-19-ECDSA-P-256-per-minute', 'xcheck/migration-DON-19-Ed25519', 'xcheck/migration-daily-DON-19-Ed25519-hourly', 'xcheck/migration-daily-DON-19-Ed25519-per-minute', 'xcheck/migration-DON-19-Schnorr-secp256k1', 'xcheck/migration-daily-DON-19-Schnorr-secp256k1-hourly', 'xcheck/migration-daily-DON-19-Schnorr-secp256k1-per-minute', 'xcheck/migration-DON-19-FROST-Ed25519', 'xcheck/migration-daily-DON-19-FROST-Ed25519-hourly', 'xcheck/migration-daily-DON-19-FROST-Ed25519-per-minute', 'xcheck/migration-DON-19-Threshold-ECDSA-secp256k1', 'xcheck/migration-daily-DON-19-Threshold-ECDSA-secp256k1-hourly', 'xcheck/migration-daily-DON-19-Threshold-ECDSA-secp256k1-per-minute', 'xcheck/migration-DON-19-Schnorr-aggregated', 'xcheck/migration-daily-DON-19-Schnorr-aggregated-hourly', 'xcheck/migration-daily-DON-19-Schnorr-aggregated-per-minute', 'xcheck/migration-DON-19-Threshold-ML-DSA-87', 'xcheck/migration-daily-DON-19-Threshold-ML-DSA-87-hourly', 'xcheck/migration-daily-DON-19-Threshold-ML-DSA-87-per-minute', 'xcheck/migration-DON-19-ML-DSA-44', 'xcheck/migration-daily-DON-19-ML-DSA-44-hourly', 'xcheck/migration-daily-DON-19-ML-DSA-44-per-minute', 'xcheck/migration-DON-19-ML-DSA-65', 'xcheck/migration-daily-DON-19-ML-DSA-65-hourly', 'xcheck/migration-daily-DON-19-ML-DSA-65-per-minute', 'xcheck/migration-DON-19-ML-DSA-87', 'xcheck/migration-daily-DON-19-ML-DSA-87-hourly', 'xcheck/migration-daily-DON-19-ML-DSA-87-per-minute', 'xcheck/migration-DON-19-SLH-DSA-128s', 'xcheck/migration-daily-DON-19-SLH-DSA-128s-hourly', 'xcheck/migration-daily-DON-19-SLH-DSA-128s-per-minute', 'xcheck/migration-DON-19-SLH-DSA-128f', 'xcheck/migration-daily-DON-19-SLH-DSA-128f-hourly', 'xcheck/migration-daily-DON-19-SLH-DSA-128f-per-minute', 'xcheck/migration-DON-19-SLH-DSA-192s', 'xcheck/migration-daily-DON-19-SLH-DSA-192s-hourly', 'xcheck/migration-daily-DON-19-SLH-DSA-192s-per-minute', 'xcheck/migration-DON-19-SLH-DSA-192f', 'xcheck/migration-daily-DON-19-SLH-DSA-192f-hourly', 'xcheck/migration-daily-DON-19-SLH-DSA-192f-per-minute', 'xcheck/migration-DON-19-SLH-DSA-256s', 'xcheck/migration-daily-DON-19-SLH-DSA-256s-hourly', 'xcheck/migration-daily-DON-19-SLH-DSA-256s-per-minute', 'xcheck/migration-DON-19-SLH-DSA-256f', 'xcheck/migration-daily-DON-19-SLH-DSA-256f-hourly', 'xcheck/migration-daily-DON-19-SLH-DSA-256f-per-minute', 'xcheck/migration-DON-31-ECDSA-secp256k1', 'xcheck/migration-daily-DON-31-ECDSA-secp256k1-hourly', 'xcheck/migration-daily-DON-31-ECDSA-secp256k1-per-minute', 'xcheck/migration-DON-31-ECDSA-P-256', 'xcheck/migration-daily-DON-31-ECDSA-P-256-hourly', 'xcheck/migration-daily-DON-31-ECDSA-P-256-per-minute', 'xcheck/migration-DON-31-Ed25519', 'xcheck/migration-daily-DON-31-Ed25519-hourly', 'xcheck/migration-daily-DON-31-Ed25519-per-minute', 'xcheck/migration-DON-31-Schnorr-secp256k1', 'xcheck/migration-daily-DON-31-Schnorr-secp256k1-hourly', 'xcheck/migration-daily-DON-31-Schnorr-secp256k1-per-minute', 'xcheck/migration-DON-31-FROST-Ed25519', 'xcheck/migration-daily-DON-31-FROST-Ed25519-hourly', 'xcheck/migration-daily-DON-31-FROST-Ed25519-per-minute', 'xcheck/migration-DON-31-Threshold-ECDSA-secp256k1', 'xcheck/migration-daily-DON-31-Threshold-ECDSA-secp256k1-hourly', 'xcheck/migration-daily-DON-31-Threshold-ECDSA-secp256k1-per-minute', 'xcheck/migration-DON-31-Schnorr-aggregated', 'xcheck/migration-daily-DON-31-Schnorr-aggregated-hourly', 'xcheck/migration-daily-DON-31-Schnorr-aggregated-per-minute', 'xcheck/migration-DON-31-Threshold-ML-DSA-87', 'xcheck/migration-daily-DON-31-Threshold-ML-DSA-87-hourly', 'xcheck/migration-daily-DON-31-Threshold-ML-DSA-87-per-minute', 'xcheck/migration-DON-31-ML-DSA-44', 'xcheck/migration-daily-DON-31-ML-DSA-44-hourly', 'xcheck/migration-daily-DON-31-ML-DSA-44-per-minute', 'xcheck/migration-DON-31-ML-DSA-65', 'xcheck/migration-daily-DON-31-ML-DSA-65-hourly', 'xcheck/migration-daily-DON-31-ML-DSA-65-per-minute', 'xcheck/migration-DON-31-ML-DSA-87', 'xcheck/migration-daily-DON-31-ML-DSA-87-hourly', 'xcheck/migration-daily-DON-31-ML-DSA-87-per-minute', 'xcheck/migration-DON-31-SLH-DSA-128s', 'xcheck/migration-daily-DON-31-SLH-DSA-128s-hourly', 'xcheck/migration-daily-DON-31-SLH-DSA-128s-per-minute', 'xcheck/migration-DON-31-SLH-DSA-128f', 'xcheck/migration-daily-DON-31-SLH-DSA-128f-hourly', 'xcheck/migration-daily-DON-31-SLH-DSA-128f-per-minute', 'xcheck/migration-DON-31-SLH-DSA-192s', 'xcheck/migration-daily-DON-31-SLH-DSA-192s-hourly', 'xcheck/migration-daily-DON-31-SLH-DSA-192s-per-minute', 'xcheck/migration-DON-31-SLH-DSA-192f', 'xcheck/migration-daily-DON-31-SLH-DSA-192f-hourly', 'xcheck/migration-daily-DON-31-SLH-DSA-192f-per-minute', 'xcheck/migration-DON-31-SLH-DSA-256s', 'xcheck/migration-daily-DON-31-SLH-DSA-256s-hourly', 'xcheck/migration-daily-DON-31-SLH-DSA-256s-per-minute', 'xcheck/migration-DON-31-SLH-DSA-256f', 'xcheck/migration-daily-DON-31-SLH-DSA-256f-hourly', 'xcheck/migration-daily-DON-31-SLH-DSA-256f-per-minute', 'xcheck/migration-Pyth-5-ECDSA-secp256k1', 'xcheck/migration-daily-Pyth-5-ECDSA-secp256k1-hourly', 'xcheck/migration-daily-Pyth-5-ECDSA-secp256k1-per-minute', 'xcheck/migration-Pyth-5-ECDSA-P-256', 'xcheck/migration-daily-Pyth-5-ECDSA-P-256-hourly', 'xcheck/migration-daily-Pyth-5-ECDSA-P-256-per-minute', 'xcheck/migration-Pyth-5-Ed25519', 'xcheck/migration-daily-Pyth-5-Ed25519-hourly', 'xcheck/migration-daily-Pyth-5-Ed25519-per-minute', 'xcheck/migration-Pyth-5-Schnorr-secp256k1', 'xcheck/migration-daily-Pyth-5-Schnorr-secp256k1-hourly', 'xcheck/migration-daily-Pyth-5-Schnorr-secp256k1-per-minute', 'xcheck/migration-Pyth-5-FROST-Ed25519', 'xcheck/migration-daily-Pyth-5-FROST-Ed25519-hourly', 'xcheck/migration-daily-Pyth-5-FROST-Ed25519-per-minute', 'xcheck/migration-Pyth-5-Threshold-ECDSA-secp256k1', 'xcheck/migration-daily-Pyth-5-Threshold-ECDSA-secp256k1-hourly', 'xcheck/migration-daily-Pyth-5-Threshold-ECDSA-secp256k1-per-minute', 'xcheck/migration-Pyth-5-Schnorr-aggregated', 'xcheck/migration-daily-Pyth-5-Schnorr-aggregated-hourly', 'xcheck/migration-daily-Pyth-5-Schnorr-aggregated-per-minute', 'xcheck/migration-Pyth-5-Threshold-ML-DSA-87', 'xcheck/migration-daily-Pyth-5-Threshold-ML-DSA-87-hourly', 'xcheck/migration-daily-Pyth-5-Threshold-ML-DSA-87-per-minute', 'xcheck/migration-Pyth-5-ML-DSA-44', 'xcheck/migration-daily-Pyth-5-ML-DSA-44-hourly', 'xcheck/migration-daily-Pyth-5-ML-DSA-44-per-minute', 'xcheck/migration-Pyth-5-ML-DSA-65', 'xcheck/migration-daily-Pyth-5-ML-DSA-65-hourly', 'xcheck/migration-daily-Pyth-5-ML-DSA-65-per-minute', 'xcheck/migration-Pyth-5-ML-DSA-87', 'xcheck/migration-daily-Pyth-5-ML-DSA-87-hourly', 'xcheck/migration-daily-Pyth-5-ML-DSA-87-per-minute', 'xcheck/migration-Pyth-5-SLH-DSA-128s', 'xcheck/migration-daily-Pyth-5-SLH-DSA-128s-hourly', 'xcheck/migration-daily-Pyth-5-SLH-DSA-128s-per-minute', 'xcheck/migration-Pyth-5-SLH-DSA-128f', 'xcheck/migration-daily-Pyth-5-SLH-DSA-128f-hourly', 'xcheck/migration-daily-Pyth-5-SLH-DSA-128f-per-minute', 'xcheck/migration-Pyth-5-SLH-DSA-192s', 'xcheck/migration-daily-Pyth-5-SLH-DSA-192s-hourly', 'xcheck/migration-daily-Pyth-5-SLH-DSA-192s-per-minute', 'xcheck/migration-Pyth-5-SLH-DSA-192f', 'xcheck/migration-daily-Pyth-5-SLH-DSA-192f-hourly', 'xcheck/migration-daily-Pyth-5-SLH-DSA-192f-per-minute', 'xcheck/migration-Pyth-5-SLH-DSA-256s', 'xcheck/migration-daily-Pyth-5-SLH-DSA-256s-hourly', 'xcheck/migration-daily-Pyth-5-SLH-DSA-256s-per-minute', 'xcheck/migration-Pyth-5-SLH-DSA-256f', 'xcheck/migration-daily-Pyth-5-SLH-DSA-256f-hourly', 'xcheck/migration-daily-Pyth-5-SLH-DSA-256f-per-minute', 'xcheck/migration-Wormhole-19-ECDSA-secp256k1', 'xcheck/migration-daily-Wormhole-19-ECDSA-secp256k1-hourly', 'xcheck/migration-daily-Wormhole-19-ECDSA-secp256k1-per-minute', 'xcheck/migration-Wormhole-19-ECDSA-P-256', 'xcheck/migration-daily-Wormhole-19-ECDSA-P-256-hourly', 'xcheck/migration-daily-Wormhole-19-ECDSA-P-256-per-minute', 'xcheck/migration-Wormhole-19-Ed25519', 'xcheck/migration-daily-Wormhole-19-Ed25519-hourly', 'xcheck/migration-daily-Wormhole-19-Ed25519-per-minute', 'xcheck/migration-Wormhole-19-Schnorr-secp256k1', 'xcheck/migration-daily-Wormhole-19-Schnorr-secp256k1-hourly', 'xcheck/migration-daily-Wormhole-19-Schnorr-secp256k1-per-minute', 'xcheck/migration-Wormhole-19-FROST-Ed25519', 'xcheck/migration-daily-Wormhole-19-FROST-Ed25519-hourly', 'xcheck/migration-daily-Wormhole-19-FROST-Ed25519-per-minute', 'xcheck/migration-Wormhole-19-Threshold-ECDSA-secp256k1', 'xcheck/migration-daily-Wormhole-19-Threshold-ECDSA-secp256k1-hourly', 'xcheck/migration-daily-Wormhole-19-Threshold-ECDSA-secp256k1-per-minute', 'xcheck/migration-Wormhole-19-Schnorr-aggregated', 'xcheck/migration-daily-Wormhole-19-Schnorr-aggregated-hourly', 'xcheck/migration-daily-Wormhole-19-Schnorr-aggregated-per-minute', 'xcheck/migration-Wormhole-19-Threshold-ML-DSA-87', 'xcheck/migration-daily-Wormhole-19-Threshold-ML-DSA-87-hourly', 'xcheck/migration-daily-Wormhole-19-Threshold-ML-DSA-87-per-minute', 'xcheck/migration-Wormhole-19-ML-DSA-44', 'xcheck/migration-daily-Wormhole-19-ML-DSA-44-hourly', 'xcheck/migration-daily-Wormhole-19-ML-DSA-44-per-minute', 'xcheck/migration-Wormhole-19-ML-DSA-65', 'xcheck/migration-daily-Wormhole-19-ML-DSA-65-hourly', 'xcheck/migration-daily-Wormhole-19-ML-DSA-65-per-minute', 'xcheck/migration-Wormhole-19-ML-DSA-87', 'xcheck/migration-daily-Wormhole-19-ML-DSA-87-hourly', 'xcheck/migration-daily-Wormhole-19-ML-DSA-87-per-minute', 'xcheck/migration-Wormhole-19-SLH-DSA-128s', 'xcheck/migration-daily-Wormhole-19-SLH-DSA-128s-hourly', 'xcheck/migration-daily-Wormhole-19-SLH-DSA-128s-per-minute', 'xcheck/migration-Wormhole-19-SLH-DSA-128f', 'xcheck/migration-daily-Wormhole-19-SLH-DSA-128f-hourly', 'xcheck/migration-daily-Wormhole-19-SLH-DSA-128f-per-minute', 'xcheck/migration-Wormhole-19-SLH-DSA-192s', 'xcheck/migration-daily-Wormhole-19-SLH-DSA-192s-hourly', 'xcheck/migration-daily-Wormhole-19-SLH-DSA-192s-per-minute', 'xcheck/migration-Wormhole-19-SLH-DSA-192f', 'xcheck/migration-daily-Wormhole-19-SLH-DSA-192f-hourly', 'xcheck/migration-daily-Wormhole-19-SLH-DSA-192f-per-minute', 'xcheck/migration-Wormhole-19-SLH-DSA-256s', 'xcheck/migration-daily-Wormhole-19-SLH-DSA-256s-hourly', 'xcheck/migration-daily-Wormhole-19-SLH-DSA-256s-per-minute', 'xcheck/migration-Wormhole-19-SLH-DSA-256f', 'xcheck/migration-daily-Wormhole-19-SLH-DSA-256f-hourly', 'xcheck/migration-daily-Wormhole-19-SLH-DSA-256f-per-minute', 'xcheck/migration-XRPL-single-ECDSA-secp256k1', 'xcheck/migration-daily-XRPL-single-ECDSA-secp256k1-hourly', 'xcheck/migration-daily-XRPL-single-ECDSA-secp256k1-per-minute', 'xcheck/migration-XRPL-single-ECDSA-P-256', 'xcheck/migration-daily-XRPL-single-ECDSA-P-256-hourly', 'xcheck/migration-daily-XRPL-single-ECDSA-P-256-per-minute', 'xcheck/migration-XRPL-single-Ed25519', 'xcheck/migration-daily-XRPL-single-Ed25519-hourly', 'xcheck/migration-daily-XRPL-single-Ed25519-per-minute', 'xcheck/migration-XRPL-single-Schnorr-secp256k1', 'xcheck/migration-daily-XRPL-single-Schnorr-secp256k1-hourly', 'xcheck/migration-daily-XRPL-single-Schnorr-secp256k1-per-minute', 'xcheck/migration-XRPL-single-FROST-Ed25519', 'xcheck/migration-daily-XRPL-single-FROST-Ed25519-hourly', 'xcheck/migration-daily-XRPL-single-FROST-Ed25519-per-minute', 'xcheck/migration-XRPL-single-Threshold-ECDSA-secp256k1', 'xcheck/migration-daily-XRPL-single-Threshold-ECDSA-secp256k1-hourly', 'xcheck/migration-daily-XRPL-single-Threshold-ECDSA-secp256k1-per-minute', 'xcheck/migration-XRPL-single-Schnorr-aggregated', 'xcheck/migration-daily-XRPL-single-Schnorr-aggregated-hourly', 'xcheck/migration-daily-XRPL-single-Schnorr-aggregated-per-minute', 'xcheck/migration-XRPL-single-Threshold-ML-DSA-87', 'xcheck/migration-daily-XRPL-single-Threshold-ML-DSA-87-hourly', 'xcheck/migration-daily-XRPL-single-Threshold-ML-DSA-87-per-minute', 'xcheck/migration-XRPL-single-ML-DSA-44', 'xcheck/migration-daily-XRPL-single-ML-DSA-44-hourly', 'xcheck/migration-daily-XRPL-single-ML-DSA-44-per-minute', 'xcheck/migration-XRPL-single-ML-DSA-65', 'xcheck/migration-daily-XRPL-single-ML-DSA-65-hourly', 'xcheck/migration-daily-XRPL-single-ML-DSA-65-per-minute', 'xcheck/migration-XRPL-single-ML-DSA-87', 'xcheck/migration-daily-XRPL-single-ML-DSA-87-hourly', 'xcheck/migration-daily-XRPL-single-ML-DSA-87-per-minute', 'xcheck/migration-XRPL-single-SLH-DSA-128s', 'xcheck/migration-daily-XRPL-single-SLH-DSA-128s-hourly', 'xcheck/migration-daily-XRPL-single-SLH-DSA-128s-per-minute', 'xcheck/migration-XRPL-single-SLH-DSA-128f', 'xcheck/migration-daily-XRPL-single-SLH-DSA-128f-hourly', 'xcheck/migration-daily-XRPL-single-SLH-DSA-128f-per-minute', 'xcheck/migration-XRPL-single-SLH-DSA-192s', 'xcheck/migration-daily-XRPL-single-SLH-DSA-192s-hourly', 'xcheck/migration-daily-XRPL-single-SLH-DSA-192s-per-minute', 'xcheck/migration-XRPL-single-SLH-DSA-192f', 'xcheck/migration-daily-XRPL-single-SLH-DSA-192f-hourly', 'xcheck/migration-daily-XRPL-single-SLH-DSA-192f-per-minute', 'xcheck/migration-XRPL-single-SLH-DSA-256s', 'xcheck/migration-daily-XRPL-single-SLH-DSA-256s-hourly', 'xcheck/migration-daily-XRPL-single-SLH-DSA-256s-per-minute', 'xcheck/migration-XRPL-single-SLH-DSA-256f', 'xcheck/migration-daily-XRPL-single-SLH-DSA-256f-hourly', 'xcheck/migration-daily-XRPL-single-SLH-DSA-256f-per-minute'] (expected marker: tables/report-ecdsa-quorum11)
+  DETECTED timing_label_source_flipped (label claims production performance): failed checks: ['tables/timing-label-source', 'xcheck/timing-label-source'] (expected marker: xcheck/timing-label-source)
+  DETECTED timing_label_source_fresh_process: fresh-process exit 0 (expected marker: xcheck/timing-label-source)
+  DETECTED timing_label_results_flipped: failed checks: ['xcheck/timing-label'] (expected marker: xcheck/timing-label)
+
+RESULT: all 8 mutations DETECTED
+
+=== run_all.sh main pipeline: ALL STEPS PASSED ===
